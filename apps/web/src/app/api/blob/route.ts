@@ -1,10 +1,13 @@
 import { get, put } from '@vercel/blob';
 import { type NextRequest, NextResponse } from 'next/server';
 
-const API_URL =
-  process.env.API_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  'http://localhost:4000/api/v1';
+function getAuthMeUrl(request: NextRequest): string {
+  const configured = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL;
+  if (configured) {
+    return `${configured.replace(/\/$/, '')}/auth/me`;
+  }
+  return `${request.nextUrl.origin}/api/v1/auth/me`;
+}
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 const ALLOWED_FOLDERS = new Set(['uploads', 'avatars', 'receipts']);
@@ -26,7 +29,7 @@ async function authenticateRequest(
   if (!token) return null;
 
   try {
-    const res = await fetch(`${API_URL}/auth/me`, {
+    const res = await fetch(getAuthMeUrl(request), {
       headers: { Authorization: `Bearer ${token}` },
       cache: 'no-store',
     });

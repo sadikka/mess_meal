@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -62,22 +63,130 @@ export class AuthService {
   }
 
   async register(dto: RegisterDto, meta?: { userAgent?: string; ipAddress?: string }) {
+    const cleanEmail = dto.email.trim().toLowerCase();
+    const cleanPhone = dto.phone.trim();
     const existing = await this.prisma.user.findFirst({
-      where: { OR: [{ email: dto.email.toLowerCase() }, { phone: dto.phone }] },
+      where: { OR: [{ email: cleanEmail }, { phone: cleanPhone }] },
     });
     if (existing) {
       throw new ConflictException('Email or phone number is already registered');
     }
 
+    const requestedRole = dto.role || 'MESS_MEMBER';
+    if (requestedRole === 'SUPER_ADMIN') {
+      const configuredSecret = process.env.ADMIN_REGISTRATION_SECRET;
+      if (!configuredSecret || dto.adminSecret !== configuredSecret) {
+        throw new ForbiddenException(
+          'Super Admin registration requires a valid ADMIN_REGISTRATION_SECRET (or use the Demo Admin login)',
+        );
+      }
+    }
+
+    const cleanInviteCode = dto.inviteCode?.trim().toUpperCase() || '';
     const passwordHash = await bcrypt.hash(dto.password, 10);
-    const user = await this.prisma.user.create({
-      data: {
-        fullName: dto.fullName,
-        fullNameBn: dto.fullNameBn,
-        email: dto.email.toLowerCase(),
-        phone: dto.phone,
-        passwordHash,
-      },
+
+    const user = await this.prisma.$transaction(async (tx) => {
+      const createdUser = await tx.user.create({
+        data: {
+          fullName: dto.fullName.trim(),
+          fullNameBn: dto.fullNameBn?.trim() || null,
+          email: cleanEmail,
+          phone: cleanPhone,
+          passwordHash,
+          platformRole: requestedRole === 'SUPER_ADMIN' ? 'SUPER_ADMIN' : 'USER',
+        },
+      });
+
+      if (requestedRole === 'SUPER_ADMIN') {
+        return createdUser;
+      }
+
+      if (cleanInviteCode) {
+        const invite = await tx.invitation.findUnique({
+          where: { code: cleanInviteCode },
+        });
+        if (!invite || !invite.isActive || invite.expiresAt < new Date()) {
+          throw new BadRequestException('Invalid or expired invitation code');
+        }
+        if (invite.usedCount >= invite.maxUses) {
+          throw new BadRequestException('Invitation code has reached its maximum uses');
+        }
+
+        const isPublicDemoInvite = cleanInviteCode === 'SATATA2026';
+        await tx.invitation.update({
+          where: { id: invite.id },
+          data: { usedCount: { increment: 1 } },
+        });
+        await tx.messMember.create({
+          data: {
+            messId: invite.messId,
+            userId: createdUser.id,
+            role: isPublicDemoInvite && requestedRole === 'MEAL_MANAGER' ? 'MEAL_MANAGER' : 'MESS_MEMBER',
+            status: isPublicDemoInvite ? 'ACTIVE' : 'PENDING',
+            ...(isPublicDemoInvite ? { joinedAt: new Date() } : {}),
+          },
+        });
+        return createdUser;
+      }
+
+      if (requestedRole === 'MESS_MANAGER' || requestedRole === 'MEAL_MANAGER') {
+        const messName = dto.messName?.trim() || `${dto.fullName.trim()}'s Mess`;
+        const codeSuffix = crypto.randomBytes(2).toString('hex').toUpperCase();
+        const messCode = `${messName.replace(/[^A-Za-z0-9]/g, '').slice(0, 5).toUpperCase() || 'MESS'}-${codeSuffix}`;
+        const newInviteCode = `INV-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+
+        const mess = await tx.mess.create({
+          data: {
+            name: messName,
+            nameBn: dto.messName?.trim() || null,
+            code: messCode,
+            address: 'Dhaka, Bangladesh',
+            createdById: createdUser.id,
+            mealSetting: { create: {} },
+            invitations: {
+              create: {
+                code: newInviteCode,
+                expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+                maxUses: 30,
+              },
+            },
+          },
+        });
+
+        await tx.messMember.create({
+          data: {
+            messId: mess.id,
+            userId: createdUser.id,
+            role: requestedRole,
+            status: 'ACTIVE',
+            joinedAt: new Date(),
+          },
+        });
+        return createdUser;
+      }
+
+      // Default MESS_MEMBER without explicit invite code: join Satata demo mess if available
+      const demoInvite = await tx.invitation.findUnique({
+        where: { code: 'SATATA2026' },
+      });
+      if (
+        demoInvite &&
+        demoInvite.isActive &&
+        demoInvite.expiresAt >= new Date() &&
+        demoInvite.usedCount < demoInvite.maxUses
+      ) {
+        await tx.messMember.create({
+          data: {
+            messId: demoInvite.messId,
+            userId: createdUser.id,
+            role: 'MESS_MEMBER',
+            status: 'ACTIVE',
+            joinedAt: new Date(),
+          },
+        });
+      }
+
+      return createdUser;
     });
 
     const tokens = await this.issueTokens(

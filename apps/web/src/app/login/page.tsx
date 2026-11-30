@@ -23,6 +23,27 @@ function LoginContent() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('+88017');
   const [regPassword, setRegPassword] = useState('');
+  const [regRole, setRegRole] = useState<'MESS_MANAGER' | 'MEAL_MANAGER' | 'MESS_MEMBER' | 'SUPER_ADMIN'>('MESS_MEMBER');
+  const [messName, setMessName] = useState('');
+  const [inviteCode, setInviteCode] = useState('');
+  const [adminSecret, setAdminSecret] = useState('');
+
+  const routeAfterAuth = (authUser: any) => {
+    if (redirectTo) {
+      router.push(redirectTo);
+      return;
+    }
+    if (authUser.platformRole === 'SUPER_ADMIN') {
+      router.push('/admin');
+      return;
+    }
+    const activeMembership = authUser.memberships?.find((m: any) => m.status === 'ACTIVE');
+    if (activeMembership) {
+      router.push(activeMembership.role === 'MESS_MEMBER' ? '/member-portal' : '/dashboard');
+      return;
+    }
+    router.push('/join-mess');
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,16 +56,7 @@ function LoginContent() {
       setTokens(res.accessToken, res.refreshToken);
       await refreshUser();
       toast.success(t('সফলভাবে লগইন হয়েছে!', 'Logged in!'));
-      if (redirectTo) {
-        router.push(redirectTo);
-      } else if (res.user.platformRole === 'SUPER_ADMIN') {
-        router.push('/admin');
-      } else if (res.user.memberships?.length > 0) {
-        const first = res.user.memberships[0];
-        router.push(first.role === 'MESS_MEMBER' ? '/member-portal' : '/dashboard');
-      } else {
-        router.push('/join-mess');
-      }
+      routeAfterAuth(res.user);
     } catch (err: any) {
       toast.error(err.message || t('লগইন ব্যর্থ হয়েছে', 'Login failed'));
     } finally {
@@ -64,12 +76,16 @@ function LoginContent() {
           email,
           phone,
           password: regPassword,
+          role: regRole,
+          messName: messName.trim() || undefined,
+          inviteCode: inviteCode.trim() || undefined,
+          adminSecret: regRole === 'SUPER_ADMIN' ? adminSecret : undefined,
         }),
       });
       setTokens(res.accessToken, res.refreshToken);
       await refreshUser();
       toast.success(t('অ্যাকাউন্ট তৈরি হয়েছে!', 'Account created!'));
-      router.push(redirectTo || '/join-mess');
+      routeAfterAuth(res.user);
     } catch (err: any) {
       toast.error(err.message || t('রেজিস্ট্রেশন ব্যর্থ হয়েছে', 'Registration failed'));
     } finally {
@@ -276,6 +292,80 @@ function LoginContent() {
                     className="w-full px-3 py-2 rounded-lg border border-outline-variant/50 bg-surface-container-low text-sm"
                   />
                 </div>
+                <div>
+                  <label className="block text-xs font-semibold text-on-surface-variant mb-1">
+                    {t('রোল নির্বাচন করুন', 'Select Role')}
+                  </label>
+                  <select
+                    value={regRole}
+                    onChange={(e) => setRegRole(e.target.value as any)}
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant/50 bg-surface-container-low text-sm font-medium"
+                  >
+                    <option value="MESS_MANAGER">
+                      {t('মেস ম্যানেজার (Mess Manager)', 'Mess Manager')}
+                    </option>
+                    <option value="MEAL_MANAGER">
+                      {t('মিল ম্যানেজার (Meal Manager)', 'Meal Manager')}
+                    </option>
+                    <option value="MESS_MEMBER">
+                      {t('মেস সদস্য (Mess Member)', 'Mess Member')}
+                    </option>
+                    <option value="SUPER_ADMIN">
+                      {t('প্ল্যাটফর্ম অ্যাডমিন (Admin)', 'Platform Admin')}
+                    </option>
+                  </select>
+                </div>
+
+                {(regRole === 'MESS_MANAGER' || (regRole === 'MEAL_MANAGER' && !inviteCode.trim())) && (
+                  <div>
+                    <label className="block text-xs font-semibold text-on-surface-variant mb-1">
+                      {t('মেসের নাম (ঐচ্ছিক)', 'Mess Name (Optional)')}
+                    </label>
+                    <input
+                      value={messName}
+                      onChange={(e) => setMessName(e.target.value)}
+                      placeholder={t('যেমন: সততা ছাত্রাবাস', 'e.g. Satata Student Mess')}
+                      className="w-full px-3 py-2 rounded-lg border border-outline-variant/50 bg-surface-container-low text-sm"
+                    />
+                  </div>
+                )}
+
+                {(regRole === 'MESS_MEMBER' || regRole === 'MEAL_MANAGER') && (
+                  <div>
+                    <label className="block text-xs font-semibold text-on-surface-variant mb-1">
+                      {t('ইনভাইট কোড (ঐচ্ছিক — খালি রাখলে ডেমো/নতুন মেস)', 'Invite Code (Optional)')}
+                    </label>
+                    <input
+                      value={inviteCode}
+                      onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
+                      placeholder="SATATA2026"
+                      className="w-full px-3 py-2 rounded-lg border border-outline-variant/50 bg-surface-container-low text-sm font-mono uppercase"
+                    />
+                  </div>
+                )}
+
+                {regRole === 'SUPER_ADMIN' && (
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold text-on-surface-variant">
+                      {t('অ্যাডমিন সিক্রেট কী (ADMIN_REGISTRATION_SECRET)', 'Admin Secret Key')}
+                    </label>
+                    <input
+                      required
+                      type="password"
+                      value={adminSecret}
+                      onChange={(e) => setAdminSecret(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full px-3 py-2 rounded-lg border border-outline-variant/50 bg-surface-container-low text-sm"
+                    />
+                    <p className="text-[11px] text-on-surface-variant">
+                      {t(
+                        'ডেমো অ্যাডমিন টেস্ট করতে চাইলে নিচের Demo → Admin বাটন ব্যবহার করুন।',
+                        'To test Admin without a secret key, use the Demo → Admin button below.',
+                      )}
+                    </p>
+                  </div>
+                )}
+
                 <button
                   disabled={loading}
                   type="submit"
@@ -290,13 +380,20 @@ function LoginContent() {
               <p className="text-[11px] font-semibold uppercase tracking-wider text-outline">
                 Demo
               </p>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-4 gap-1.5">
                 <button
                   type="button"
                   onClick={() => fillDemo('tanvir@satata-mess.bd')}
                   className="px-2 py-1.5 rounded-lg border border-outline-variant/40 bg-surface-container-low hover:bg-surface-container text-[11px] font-semibold text-primary"
                 >
                   Manager
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fillDemo('rakib@satata-mess.bd')}
+                  className="px-1.5 py-1.5 rounded-lg border border-outline-variant/40 bg-surface-container-low hover:bg-surface-container text-[11px] font-semibold text-primary"
+                >
+                  Meal Mgr
                 </button>
                 <button
                   type="button"

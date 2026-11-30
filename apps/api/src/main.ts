@@ -1,31 +1,11 @@
-import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import cookieParser from 'cookie-parser';
-import helmet from 'helmet';
 import { AppModule } from './app.module';
+import { configureNestApp } from './app.setup';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-
-  app.use(helmet());
-  app.use(cookieParser());
-  const corsOrigins = (process.env.CORS_ORIGIN || 'http://localhost:3000,http://localhost:4100')
-    .split(',')
-    .map((o) => o.trim());
-  app.enableCors({
-    origin: corsOrigins,
-    credentials: true,
-  });
-
-  app.setGlobalPrefix(process.env.API_PREFIX || 'api/v1');
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      transform: true,
-      forbidNonWhitelisted: false,
-    }),
-  );
+  configureNestApp(app);
 
   const config = new DocumentBuilder()
     .setTitle('Smart Mess Management System API')

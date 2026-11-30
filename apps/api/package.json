@@ -2,6 +2,8 @@
   "name": "@smart-mess/api",
   "version": "1.0.0",
   "private": true,
+  "main": "./dist/serverless.js",
+  "types": "./dist/serverless.d.ts",
   "scripts": {
     "build": "nest build",
     "dev": "nest start --watch",

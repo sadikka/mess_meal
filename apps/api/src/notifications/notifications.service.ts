@@ -1,9 +1,9 @@
-import { Injectable, OnModuleInit } from '@nestjs/common';
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { EventsGateway } from '../events/events.gateway';
 
 @Injectable()
-export class NotificationsService implements OnModuleInit {
+export class NotificationsService implements OnModuleInit, OnModuleDestroy {
   private timer: NodeJS.Timeout | null = null;
 
   constructor(
@@ -12,10 +12,19 @@ export class NotificationsService implements OnModuleInit {
   ) {}
 
   onModuleInit() {
+    if (process.env.VERCEL) return;
     // Check bazar reminders every 30 minutes
     this.timer = setInterval(() => {
       this.dispatchBazarReminders().catch(() => {});
     }, 30 * 60 * 1000);
+    this.timer.unref?.();
+  }
+
+  onModuleDestroy() {
+    if (this.timer) {
+      clearInterval(this.timer);
+      this.timer = null;
+    }
   }
 
   private getDhakaDateParts(offsetDays = 0) {

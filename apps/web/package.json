@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@smart-mess/api": "*",
     "@smart-mess/shared": "*",
     "@smart-mess/types": "*",
     "@tanstack/react-query": "^5.66.0",

@@ -552,7 +552,45 @@ export function AppShell({ children, variant = 'mess', mealRate }: AppShellProps
         </header>
 
         <main className="flex-1 w-full p-4 lg:p-6 min-w-0">
-          <div className="w-full min-w-0">{children}</div>
+          {variant === 'mess' && !loading && user && !activeMembership ? (
+            <div className="max-w-lg mx-auto my-10 bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 space-y-4 text-center">
+              <div className="w-12 h-12 rounded-xl bg-primary-fixed text-on-primary-fixed mx-auto flex items-center justify-center">
+                <span className="material-symbols-outlined text-2xl">hourglass_top</span>
+              </div>
+              <h2 className="text-base font-bold text-on-surface">
+                {user.memberships.some((m) => m.status === 'PENDING')
+                  ? t('মেস অনুমোদনের অপেক্ষায় আছে', 'Membership Pending Approval')
+                  : t('আপনি এখনো কোনো মেসে যুক্ত নন', 'No Active Mess Yet')}
+              </h2>
+              <p className="text-xs text-on-surface-variant">
+                {user.memberships.some((m) => m.status === 'PENDING')
+                  ? t(
+                      'ম্যানেজার অনুমোদন করলে ড্যাশবোর্ড চালু হবে। অথবা নতুন একটি মেস তৈরি করতে পারেন।',
+                      'Your join request is awaiting manager approval, or you can create your own mess.',
+                    )
+                  : t(
+                      'শুরু করতে ইনভাইট কোড দিয়ে মেসে যোগ দিন অথবা নিজেই নতুন মেস তৈরি করুন।',
+                      'Join a mess with an invite code or create a new mess to get started.',
+                    )}
+              </p>
+              <div className="flex items-center justify-center gap-3 pt-1">
+                <Link
+                  href="/join-mess"
+                  className="px-4 py-2 rounded-lg border border-outline-variant/50 bg-surface-container-low text-xs font-semibold"
+                >
+                  {t('কোড দিয়ে যোগ দিন', 'Join Mess')}
+                </Link>
+                <Link
+                  href="/create-mess"
+                  className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container"
+                >
+                  {t('নতুন মেস তৈরি করুন', 'Create Mess')}
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="w-full min-w-0">{children}</div>
+          )}
         </main>
       </div>
 

@@ -1,5 +1,13 @@
-import { IsEmail, IsOptional, IsString, MinLength, ValidateIf } from 'class-validator';
+import { IsEmail, IsIn, IsOptional, IsString, MinLength, ValidateIf } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+export const REGISTRATION_ROLES = [
+  'MESS_MANAGER',
+  'MEAL_MANAGER',
+  'MESS_MEMBER',
+  'SUPER_ADMIN',
+] as const;
+export type RegistrationRole = (typeof REGISTRATION_ROLES)[number];
 
 export class RegisterDto {
   @ApiProperty({ example: 'Md. Elias Ahmed' })
@@ -25,6 +33,26 @@ export class RegisterDto {
   @IsString()
   @MinLength(6)
   password!: string;
+
+  @ApiPropertyOptional({ enum: REGISTRATION_ROLES, default: 'MESS_MEMBER' })
+  @IsOptional()
+  @IsIn(REGISTRATION_ROLES)
+  role?: RegistrationRole;
+
+  @ApiPropertyOptional({ example: 'Satata Student Mess' })
+  @IsOptional()
+  @IsString()
+  messName?: string;
+
+  @ApiPropertyOptional({ example: 'SATATA2026' })
+  @IsOptional()
+  @IsString()
+  inviteCode?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  adminSecret?: string;
 }
 
 export class LoginDto {

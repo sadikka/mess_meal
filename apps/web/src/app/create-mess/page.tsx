@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { apiFetch } from '@/lib/api';
@@ -14,7 +15,7 @@ interface RoomDraft {
 
 export default function CreateMessPage() {
   const router = useRouter();
-  const { refreshUser, setActiveMessId } = useAuth();
+  const { user, loading: authLoading, refreshUser, setActiveMessId, t } = useAuth();
   const [step, setStep] = useState<1 | 2>(1);
   const [loading, setLoading] = useState(false);
 
@@ -44,6 +45,10 @@ export default function CreateMessPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) {
+      router.push('/login?redirect=/create-mess');
+      return;
+    }
     setLoading(true);
     try {
       const created = await apiFetch('/messes', {
@@ -87,6 +92,20 @@ export default function CreateMessPage() {
             <span className={`h-2 w-10 rounded-full ${step === 2 ? 'bg-primary' : 'bg-surface-container'}`} />
           </div>
         </div>
+
+        {!authLoading && !user && (
+          <div className="p-3 rounded-lg border border-primary/30 bg-primary-fixed/40 flex items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-on-primary-fixed">
+              {t('নতুন মেস তৈরি করতে প্রথমে লগইন বা রেজিস্টার করুন', 'Sign in or register first to create a mess')}
+            </span>
+            <Link
+              href="/login?redirect=/create-mess"
+              className="px-3 py-1.5 rounded-md bg-primary text-on-primary font-semibold shrink-0"
+            >
+              {t('লগইন / রেজিস্টার', 'Login')}
+            </Link>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {step === 1 ? (

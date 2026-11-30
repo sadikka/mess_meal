@@ -6,17 +6,24 @@ import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { getAccessToken } from '@/lib/api';
 
-const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:4000';
+const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || '';
 
 export function useMessSocket(messId: string | null) {
   const queryClient = useQueryClient();
 
   useEffect(() => {
     if (!messId) return;
+    const isLocalhost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1');
+    const targetUrl = SOCKET_URL || (isLocalhost ? 'http://localhost:4000' : '');
+    if (!targetUrl) return;
+
     const token = getAccessToken();
     if (!token) return;
 
-    const socket: Socket = io(SOCKET_URL, {
+    const socket: Socket = io(targetUrl, {
       auth: { token },
       transports: ['websocket', 'polling'],
     });
