@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+
+<html lang="bn"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed":"#002115","primary-fixed-dim":"#7bd8b1","outline":"#6e7a73","tertiary":"#005683","on-secondary-fixed":"#00201d","error":"#ba1a1a","secondary":"#006a61","on-secondary-container":"#006f66","secondary-container":"#86f2e4","surface-container-high":"#e2e7ff","surface-bright":"#faf8ff","secondary-fixed-dim":"#6bd8cb","on-tertiary":"#ffffff","inverse-primary":"#7bd8b1","surface-tint":"#006c4e","on-background":"#131b2e","on-primary-fixed-variant":"#00513a","on-secondary-fixed-variant":"#005049","primary":"#005d42","on-secondary":"#ffffff","primary-container":"#047857","surface":"#faf8ff","on-surface":"#131b2e","surface-container-lowest":"#ffffff","on-error":"#ffffff","on-tertiary-container":"#dbecff","tertiary-fixed-dim":"#93ccff","error-container":"#ffdad6","secondary-fixed":"#89f5e7","tertiary-fixed":"#cce5ff","surface-container-low":"#f2f3ff","tertiary-container":"#006fa8","inverse-surface":"#283044","surface-variant":"#dae2fd","inverse-on-surface":"#eef0ff","outline-variant":"#bdc9c1","surface-container":"#eaedff","background":"#faf8ff","primary-fixed":"#97f5cc","surface-dim":"#d2d9f4","on-primary-container":"#9ffdd3","on-tertiary-fixed":"#001d31","surface-container-highest":"#dae2fd","on-tertiary-fixed-variant":"#004b73","on-error-container":"#93000a","on-surface-variant":"#3e4943","on-primary":"#ffffff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2.5rem",gutter:"1.5rem",margin:"2rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-lg":"1.5rem","margin-mobile":"1rem","space-xs":"0.25rem","space-md":"1rem"},fontFamily:{"label-md":["Inter"],"display-lg":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"body-md":["Inter"],"label-sm":["Inter"],"title-sm":["Inter"],"headline-lg-mobile":["Inter"],"body-sm":["Inter"],"body-lg":["Inter"],"title-md":["Inter"],"headline-sm":["Inter"]},fontSize:{"label-md":["13px",{lineHeight:"18px",fontWeight:"500"}],"display-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg":["30px",{lineHeight:"38px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"22px",fontWeight:"400"}],"label-sm":["11px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"title-sm":["14px",{lineHeight:"20px",fontWeight:"600"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"26px",fontWeight:"400"}],"title-md":["16px",{lineHeight:"24px",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-gutter flex items-center gap-space-sm bg-surface-container-lowest"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-headline-sm font-bold shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]"><span class="material-symbols-outlined text-[20px]">apartment</span></div><div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface tracking-tight font-semibold">Smart Mess</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">সুপার অ্যাডমিন পোর্টাল</span></div></div><div class="px-space-md py-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">কোর মডিউলসমূহ</div></div><nav class="flex flex-col gap-space-xs px-space-md" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="platform-overview" href="#"><span class="material-symbols-outlined text-[20px]">query_stats</span><span class="truncate">Platform Overview (ওভারভিউ)</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="all-messes-directory" href="#"><span class="material-symbols-outlined text-[20px]">domain</span><span class="truncate">All Messes Directory (মেস তালিকা)</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="subscriptions-and-billing" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="truncate">Subscriptions &amp; Billing (রেভিনিউ)</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="user-and-manager-directory" href="#"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="truncate">User &amp; Manager Directory</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]" data-path="system-health-and-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="truncate">System Health &amp; Settings</span></a></nav></div><div class="p-space-md bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center justify-between p-space-sm bg-surface-container-lowest rounded-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[18px]">verified_user</span><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface font-semibold">Root Access</span><span class="font-body-sm text-body-sm text-on-surface-variant">ঢাকা সেন্ট্রাল হাব</span></div></div><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-semibold">Root</span></div><div class="flex items-center justify-between px-space-sm pt-space-xs"><span class="font-label-sm text-label-sm text-outline">Platform v2.4.0</span><a class="flex items-center gap-space-xs font-label-md text-label-md text-error hover:text-on-surface transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[16px]">logout</span><span>লগআউট</span></a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter"><div class="flex items-center flex-1 max-w-lg"><div class="relative w-full flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[20px]">search</span><input class="w-full h-10 pl-10 pr-space-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="মেসের নাম, কোড, ম্যানেজার বা ফোন নম্বর খুঁজুন..." type="text"/></div></div><div class="hidden xl:flex items-center px-space-md py-1.5 rounded-full bg-surface-container-low shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]"><span class="w-2 h-2 rounded-full bg-primary mr-2 animate-pulse"></span><span class="font-label-md text-label-md text-on-surface-variant">সার্ভার স্ট্যাটাস: <strong class="text-primary font-semibold">৯৯.৯৮% সচল</strong> | সক্রিয় মেস: <strong class="text-on-surface font-semibold">১,৪৫০টি</strong></span></div><div class="flex items-center gap-space-md"><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-md text-label-md font-semibold transition-all shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]" type="button"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="hidden sm:inline">জরুরি নোটিশ / ব্রডকাস্ট</span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden md:flex"><span class="font-title-sm text-title-sm text-on-surface leading-tight font-semibold">তানভীর রহমান</span><span class="font-label-sm text-label-sm text-primary font-medium">সুপার অ্যাডমিন</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="flex flex-col gap-space-lg px-gutter py-space-lg max-w-[1440px] mx-auto w-full">
+<!-- Header Section with Tactical Action Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">সিস্টেম নোড: প্রোডাকশন ক্লাস্টার ১ (ঢাকা)</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">
+          সিস্টেম হেলথ, সিকিউরিটি অডিট ও কনফিগারেশন
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          সার্ভার পারফরম্যান্স, এপিআই গেটওয়ে, ব্যাকআপ এবং কেন্দ্রীয় সিস্টেম পলিসি — লাইভ পর্যবেক্ষণ এবং নিয়ন্ত্রণ প্যানেল।
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md font-semibold shadow-sm transition-all" id="btn-clear-cache" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">cached</span>
+<span>ক্যাশে ক্লিয়ার করুন</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md font-semibold shadow-sm transition-all" id="btn-manual-backup" type="button">
+<span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+<span>ম্যানুয়াল ব্যাকআপ রান করুন</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-md text-label-md font-semibold shadow-sm transition-all" id="btn-maintenance" type="button">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span>জরুরি মেইনটেনেন্স মোড</span>
+</button>
+</div>
+</div>
+<!-- Alert / Status Banner -->
+<div class="hidden p-space-md rounded-xl bg-error-container text-on-error-container flex items-center justify-between shadow-sm" id="maintenance-alert">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[28px] text-error">gpp_maybe</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm font-semibold">সিস্টেম সতর্কতা: মেইনটেনেন্স মোড সক্রিয় হওয়ার জন্য অপেক্ষারত!</span>
+<span class="font-body-sm text-body-sm">সাধারণ ব্যবহারকারী ও ম্যানেজারদের জন্য ট্রানজ্যাকশন ব্লক করা হবে। আপনি ব্যাকগ্রাউন্ড রুট অ্যাক্সেস এ আছেন।</span>
+</div>
+</div>
+<button class="font-label-sm text-label-sm px-space-sm py-1 bg-surface-container-lowest text-on-surface rounded-lg" onclick="document.getElementById('maintenance-alert').classList.add('hidden')">বাতিল</button>
+</div>
+<!-- Top Server & Infrastructure Cards (4 Monitoring Widgets) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1: Core Cloud Uptime -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary/5 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">কোর ক্লাউড সার্ভার</span>
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">dns</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg font-bold text-on-surface">৯৯.৯৮%</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+              হেলদি
+            </span>
+</div>
+<div class="mt-space-xs flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">speed</span>
+<span>ঢাকা ডাটা সেন্টার মিরর · ল্যাটেন্সি: ২৮ms</span>
+</div>
+</div>
+<!-- Micro sparkline indicator -->
+<div class="mt-space-md pt-space-xs flex items-center gap-1">
+<div class="h-1.5 flex-1 rounded-full bg-primary"></div>
+<div class="h-1.5 flex-1 rounded-full bg-primary"></div>
+<div class="h-1.5 flex-1 rounded-full bg-primary"></div>
+<div class="h-1.5 flex-1 rounded-full bg-primary"></div>
+<div class="h-1.5 flex-1 rounded-full bg-primary"></div>
+<div class="h-1.5 flex-1 rounded-full bg-primary-fixed-dim"></div>
+</div>
+</div>
+<!-- Card 2: Database Load -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-secondary-container/10 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">ডেটাবেজ ও কোয়েরি লোড</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]">database</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg font-bold text-on-surface">২৩%</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-container text-on-secondary-container">
+              অপটিমাইজড
+            </span>
+</div>
+<div class="mt-space-xs flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">insights</span>
+<span>প্রতি সেকেন্ডে ৩,৪২০ কোয়েরি</span>
+</div>
+</div>
+<!-- Progress bar indicator -->
+<div class="mt-space-md pt-space-xs">
+<div class="w-full h-1.5 rounded-full bg-surface-container">
+<div class="h-1.5 rounded-full bg-secondary" style="width: 23%"></div>
+</div>
+</div>
+</div>
+<!-- Card 3: SMS & OTP Gateway -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-tertiary-container/10 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">এসএমএস ও ওটিপি গেটওয়ে</span>
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">mark_email_read</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg font-bold text-on-surface">৯৮.৬%</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant">
+              আজ ৪,৮৫০ টি
+            </span>
+</div>
+<div class="mt-space-xs flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">account_balance_wallet</span>
+<span>ব্যালেন্স: ৳৪৫,২০০</span>
+</span>
+<span class="text-primary font-semibold text-label-sm">সক্রিয়</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="mt-space-md pt-space-xs">
+<div class="w-full h-1.5 rounded-full bg-surface-container">
+<div class="h-1.5 rounded-full bg-tertiary" style="width: 98.6%"></div>
+</div>
+</div>
+</div>
+<!-- Card 4: Automated Cloud Backup -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary/5 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">স্বয়ংক্রিয় ব্যাকআপ</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">lock_reset</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">রাত ৩:০০ AM</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed font-semibold">
+              এনক্রিপ্টেড
+            </span>
+</div>
+<div class="mt-space-xs flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span>আকার: ১২.৪ জিবি · AWS S3 সিঙ্ক সম্পন্ন</span>
+</div>
+</div>
+<!-- Next Run Countdown -->
+<div class="mt-space-md pt-space-xs flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>পরবর্তী শিডিউল: আজ রাত ১২:০০ AM</span>
+<span class="text-on-surface font-medium">AWS ap-south-1</span>
+</div>
+</div>
+</div>
+<!-- Visual Infrastructure Health Strip (Bento Integration) -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[24px]">network_ping</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">এপিআই মাইক্রোসার্ভিস ক্লাস্টার স্ট্যাটাস</span>
+<span class="px-2 py-0.5 text-label-sm font-label-sm rounded-full bg-primary-fixed text-on-primary-fixed font-medium">সব সার্ভিস সক্রিয়</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">পেমেন্ট গেটওয়ে, মিল ট্র্যাকিং ইঞ্জিন, অটো-ভাউচারিং ক্রন ও পুশ নোটিফায়ার সম্পূর্ণ অপ্টিমাইজড অবস্থায় চলছে।</span>
+</div>
+</div>
+<div class="flex items-center gap-space-lg flex-shrink-0 text-right">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">গড় রেসপন্স টাইম</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">৪২ ms</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">রিসোর্স রিকোয়েস্ট রেট</span>
+<span class="font-title-md text-title-md text-primary font-bold">১২,৪৫০ / মিনিট</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">অ্যারর রেট</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">০.০১%</span>
+</div>
+</div>
+</div>
+<!-- Two-Column Lower Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- LEFT COLUMN: Live Security Audit Trail (7 cols) -->
+<section class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm p-space-md bg-surface-container-lowest rounded-xl shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">security</span>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">লাইভ সিকিউরিটি অডিট ট্রেইল</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">কেন্দ্রীয় সুপার অ্যাডমিন ও সিস্টেম অ্যাকশন লগ</span>
+</div>
+</div>
+<!-- Audit Filters -->
+<div class="flex items-center gap-space-xs bg-surface-container-low p-1 rounded-lg">
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm font-semibold bg-surface-container-lowest text-primary shadow-sm" type="button">সব ইভেন্ট</button>
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm font-semibold text-on-surface-variant hover:text-on-surface" type="button">সিকিউরিটি</button>
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm font-semibold text-on-surface-variant hover:text-on-surface" type="button">ডাটাবেজ</button>
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm font-semibold text-on-surface-variant hover:text-on-surface" type="button">পেমেন্ট</button>
+</div>
+</div>
+<!-- Audit Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low h-11 text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="px-space-md py-space-xs font-semibold">সময় ও তারিখ</th>
+<th class="px-space-md py-space-xs font-semibold">অ্যাক্টর / ইউজার</th>
+<th class="px-space-md py-space-xs font-semibold">অ্যাকশন ও বিস্তারিত</th>
+<th class="px-space-md py-space-xs font-semibold">আইপি ঠিকানা</th>
+<th class="px-space-md py-space-xs font-semibold text-right">স্ট্যাটাস</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-surface-container-low">
+<!-- Row 1: Mess Approval -->
+<tr class="hover:bg-surface-container-low/60 transition-colors h-14">
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium">আজ, ১১:১৫ AM</span>
+<span class="font-body-sm text-body-sm text-outline">২২ অক্টো ২০২৪</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">ত</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium leading-none">তানভীর রহমান</span>
+<span class="font-label-sm text-label-sm text-primary font-medium">সুপার অ্যাডমিন</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-sm">
+<div class="flex flex-col max-w-xs">
+<span class="font-body-md text-body-md text-on-surface font-medium">মেস অনুমোদন প্রদান</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">সততা ছাত্রাবাস (#MS-1024) সক্রিয় করা হয়েছে</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-mono">103.230.104.12</span>
+<span class="font-body-sm text-body-sm text-outline">ঢাকা, বাংলাদেশ</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-right whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed font-semibold">
+                      Success
+                    </span>
+</td>
+</tr>
+<!-- Row 2: Cron Job Automation -->
+<tr class="hover:bg-surface-container-low/60 transition-colors h-14">
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium">আজ, ১০:৪০ AM</span>
+<span class="font-body-sm text-body-sm text-outline">২২ অক্টো ২০২৪</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium leading-none">সিস্টেম অটোমেশন</span>
+<span class="font-label-sm text-label-sm text-outline font-medium">ক্রন সার্ভিস</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-sm">
+<div class="flex flex-col max-w-xs">
+<span class="font-body-md text-body-md text-on-surface font-medium">মিল রেট রিক্যালকুলেশন</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">সকল মেসের মধ্যবর্তী বাজার ও মিল সিঙ্ক</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-mono">127.0.0.1</span>
+<span class="font-body-sm text-body-sm text-outline">লোকালহোস্ট / ভিপিসি</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-right whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed font-semibold">
+                      Success
+                    </span>
+</td>
+</tr>
+<!-- Row 3: Manager Bulk Import -->
+<tr class="hover:bg-surface-container-low/60 transition-colors h-14">
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium">গতকাল, ০৯:১২ PM</span>
+<span class="font-body-sm text-body-sm text-outline">২১ অক্টো ২০২৪</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-tertiary flex items-center justify-center font-label-sm">শ</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium leading-none">মোঃ শাকিল</span>
+<span class="font-label-sm text-label-sm text-outline font-medium">মেস ম্যানেজার (#MS-802)</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-sm">
+<div class="flex flex-col max-w-xs">
+<span class="font-body-md text-body-md text-on-surface font-medium">সদস্য বাল্ক ইমপোর্ট (২৮ জন)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">CSV থেকে ২৮ জন সদস্যের প্রোফাইল ডাটা আপলোড</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-mono">118.179.45.88</span>
+<span class="font-body-sm text-body-sm text-outline">চট্টগ্রাম, বাংলাদেশ</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-right whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed font-semibold">
+                      Success
+                    </span>
+</td>
+</tr>
+<!-- Row 4: Security Breach Attempt -->
+<tr class="hover:bg-error-container/20 transition-colors h-14 bg-error-container/10">
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-error font-medium">২১ অক্টো, ০৪:০৫ PM</span>
+<span class="font-body-sm text-body-sm text-outline">২১ অক্টো ২০২৪</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-error text-on-error flex items-center justify-center font-label-sm">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-error font-medium leading-none">নিরাপত্তা মডিউল</span>
+<span class="font-label-sm text-label-sm text-error font-medium">Auth Firewall</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-sm">
+<div class="flex flex-col max-w-xs">
+<span class="font-body-md text-body-md text-error font-medium">ব্যর্থ লগইন প্রচেষ্টা (৩ বার)</span>
+<span class="font-body-sm text-body-sm text-on-error-container truncate">ভুল পাসওয়ার্ড দিয়ে চেষ্টা: ০১৯১১...</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-error font-mono font-bold">103.45.22.10</span>
+<span class="font-body-sm text-body-sm text-error">আইপি সাময়িক ব্যান</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-right whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-error text-on-error font-semibold">
+                      Blocked
+                    </span>
+</td>
+</tr>
+<!-- Row 5: Webhook Callback -->
+<tr class="hover:bg-surface-container-low/60 transition-colors h-14">
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium">২০ অক্টো, ০২:৩০ PM</span>
+<span class="font-body-sm text-body-sm text-outline">২০ অক্টো ২০২৪</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-label-sm">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium leading-none">bKash Webhook</span>
+<span class="font-label-sm text-label-sm text-outline font-medium">পেমেন্ট গেটওয়ে</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-sm">
+<div class="flex flex-col max-w-xs">
+<span class="font-body-md text-body-md text-on-surface font-medium">সাবস্ক্রিপশন ফি আদায়</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">বিকাশ ট্রানজ্যাকশন #TRX902345 (৳১,৫০০)</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-mono">119.40.84.14</span>
+<span class="font-body-sm text-body-sm text-outline">bKash Secure Proxy</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-right whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed font-semibold">
+                      Success
+                    </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Audit Table Footer with Live Pulsing -->
+<div class="p-space-md bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">রিয়েল-টাইম অডিট স্ট্রিমিং চালু আছে (সর্বশেষ সিঙ্ক: এইমাত্র)</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline flex items-center gap-1" type="button">
+<span>সম্পূর্ণ অডিট লগ ডাউনলোড (CSV)</span>
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</div>
+<!-- System Architecture & Security Diagnostics Card -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-sm text-title-sm text-on-surface font-semibold">সার্ভার সিকিউরিটি কনফিগারেশন চেকলিস্ট</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">সুপার অ্যাডমিন সিকিউরিটি ও এনক্রিপশন প্রোটোকল</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">ISO 27001 রেডি</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="p-space-md rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">verified</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">AES-256 বিট ডেটাবেজ এনক্রিপশন</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">সকল পাসওয়ার্ড, ফোন নম্বর এবং আর্থিক ট্রানজ্যাকশন ডাটা এনক্রিপ্ট করে সংরক্ষিত।</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">lock</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">আইপি রেট লিমিটিং প্রটেকশন</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">প্রতি মিনিটে সর্বোচ্চ ১০০টি এপিআই কল প্রতি আইপি। ডস (DDoS) প্রটেকশন সক্রিয়।</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT COLUMN: Platform Configuration Controls & Gateways (5 cols) -->
+<section class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Global Platform Settings -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">tune</span>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">গ্লোবাল প্ল্যাটফর্ম সেটিংস ও পলিসি</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">সমগ্র বাংলাদেশের সকল মেসের কেন্দ্রীয় ডিফল্ট রুলস</span>
+</div>
+</div>
+</div>
+<!-- Section 1: Global Meal Cutoff Time -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-primary">schedule</span>
+                মিল লক কনফিগারেশন ডিফল্ট (Global Meal Cutoff Time)
+              </span>
+<span class="font-label-sm text-label-sm text-outline">ম্যানেজার ওভাররাইড অনুমোদিত</span>
+</div>
+<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-md rounded-xl">
+<!-- Morning meal cutoff -->
+<div class="flex items-center justify-between py-space-xs">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium">সকালের মিল লক (নাস্তা)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">পূর্ববর্তী রাতের সময়সীমা</span>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-24 h-9 px-2 text-center rounded-lg bg-surface-container-lowest text-on-surface font-title-sm text-title-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm" type="text" value="১০:০০ PM"/>
+</div>
+</div>
+<!-- Lunch meal cutoff -->
+<div class="flex items-center justify-between py-space-xs">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium">দুপুরের মিল লক (লাঞ্চ)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">দিনের শুরুর সময়সীমা</span>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-24 h-9 px-2 text-center rounded-lg bg-surface-container-lowest text-on-surface font-title-sm text-title-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm" type="text" value="০৮:০০ AM"/>
+</div>
+</div>
+<!-- Dinner meal cutoff -->
+<div class="flex items-center justify-between py-space-xs">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-medium">রাতের মিল লক (ডিনার)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">বিকালের রান্নার প্রস্তুতি সীমা</span>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-24 h-9 px-2 text-center rounded-lg bg-surface-container-lowest text-on-surface font-title-sm text-title-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm" type="text" value="০৪:০০ PM"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Bangladeshi Payment & SMS Gateways -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-primary">account_balance</span>
+                বাংলাদেশি গেটওয়ে এপিআই সেটিংস
+              </span>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">নতুন গেটওয়ে জুড়ুন</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- bKash Gateway -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-lg bg-surface-container-lowest flex items-center justify-center font-bold text-error">bK</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">bKash Tokenized Merchant API</span>
+<span class="font-label-sm text-label-sm font-mono text-outline">Client ID: bk_live_9043224***</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed font-semibold">সক্রিয় - লাইভ</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs text-outline font-label-sm text-label-sm">
+<span>সর্বশেষ সফল কল: ৩ মিনিট পূর্বে</span>
+<button class="text-primary hover:underline font-semibold">কনফিগারেশন চেক</button>
+</div>
+</div>
+<!-- Nagad Gateway -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-lg bg-surface-container-lowest flex items-center justify-center font-bold text-on-secondary-container">Ng</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">Nagad Merchant Webhook</span>
+<span class="font-label-sm text-label-sm font-mono text-outline">Merchant ID: 72002341***</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed font-semibold">সক্রিয় - লাইভ</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs text-outline font-label-sm text-label-sm">
+<span>অটো-রিকনসিলিয়েশন: এনাবলড</span>
+<button class="text-primary hover:underline font-semibold">কনফিগারেশন চেক</button>
+</div>
+</div>
+<!-- SMS Gateway -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-lg bg-surface-container-lowest flex items-center justify-center font-bold text-tertiary">SMS</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">Twilio / BulkSMS BD Gateway</span>
+<span class="font-label-sm text-label-sm text-outline">মাস্কিং আলফানিউমেরিক: "SMARTMESS"</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed font-semibold">ব্যালেন্স পর্যাপ্ত</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs text-outline font-label-sm text-label-sm">
+<span>ওটিপি রিসিভ রেট: ৯৯.১%</span>
+<button class="text-primary hover:underline font-semibold">ব্যালেন্স রিচার্জ</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Automated Platform Notification Rules -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-primary">notifications_active</span>
+                স্বয়ংক্রিয় নোটিফিকেশন রুলস
+              </span>
+<span class="font-label-sm text-label-sm text-outline">পুশ ও এসএমএস ইঞ্জিন</span>
+</div>
+<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-md rounded-xl">
+<!-- Rule 1 -->
+<div class="flex items-center justify-between py-2">
+<div class="flex flex-col max-w-[80%]">
+<span class="font-title-sm text-title-sm text-on-surface font-medium">মিল ডেডলাইনের পূর্বে রিমাইন্ডার</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">মিল লক হওয়ার ৩০ মিনিট পূর্বে অ্যাপ পুশ নোটিফিকেশন যাবে</span>
+</div>
+<!-- Interactive Toggle -->
+<button aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 ease-in-out" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out mt-0.5"></span>
+</button>
+</div>
+<!-- Rule 2 -->
+<div class="flex items-center justify-between py-2">
+<div class="flex flex-col max-w-[80%]">
+<span class="font-title-sm text-title-sm text-on-surface font-medium">বাজার ভাউচার অনুমোদন এসএমএস</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ম্যানেজার অনুমোদন দিলে সংশ্লিষ্ট বাজারকারীর ফোনে মেসেজ</span>
+</div>
+<!-- Interactive Toggle -->
+<button aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 ease-in-out" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out mt-0.5"></span>
+</button>
+</div>
+<!-- Rule 3 -->
+<div class="flex items-center justify-between py-2">
+<div class="flex flex-col max-w-[80%]">
+<span class="font-title-sm text-title-sm text-on-surface font-medium">বকেয়া ফি সাপ্তাহিক রিমাইন্ডার</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">বকেয়া ৫০০ টাকার বেশি হলে প্রতি শুক্রবারে অটোমেটেড নোটিশ</span>
+</div>
+<!-- Interactive Toggle -->
+<button aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 ease-in-out" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out mt-0.5"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- Save Button -->
+<div class="pt-space-xs flex justify-end">
+<button class="w-full sm:w-auto px-space-xl py-2.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md font-semibold shadow-sm transition-all flex items-center justify-center gap-space-xs" id="btn-save-settings" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>গ্লোবাল পলিসি ও সেটিংস সংরক্ষণ করুন</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  // Dynamic UI Interactions
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const isChecked = this.getAttribute('aria-checked') === 'true';
+      const thumb = this.querySelector('span');
+      if (isChecked) {
+        this.setAttribute('aria-checked', 'false');
+        this.classList.remove('bg-primary');
+        this.classList.add('bg-outline-variant');
+        thumb.classList.remove('translate-x-5');
+        thumb.classList.add('translate-x-0.5');
+      } else {
+        this.setAttribute('aria-checked', 'true');
+        this.classList.remove('bg-outline-variant');
+        this.classList.add('bg-primary');
+        thumb.classList.remove('translate-x-0.5');
+        thumb.classList.add('translate-x-5');
+      }
+    });
+  });
+
+  // Action buttons toast or visual reaction
+  const btnMaintenance = document.getElementById('btn-maintenance');
+  const alertBanner = document.getElementById('maintenance-alert');
+  if (btnMaintenance && alertBanner) {
+    btnMaintenance.addEventListener('click', () => {
+      alertBanner.classList.toggle('hidden');
+    });
+  }
+
+  const btnClearCache = document.getElementById('btn-clear-cache');
+  if (btnClearCache) {
+    btnClearCache.addEventListener('click', function() {
+      const originalText = this.innerHTML;
+      this.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>ক্যাশে পরিষ্কার হচ্ছে...</span>';
+      this.classList.add('opacity-75');
+      setTimeout(() => {
+        this.innerHTML = '<span class="material-symbols-outlined text-[18px] text-primary">check</span><span>ক্যাশে পরিষ্কার সম্পন্ন!</span>';
+        setTimeout(() => {
+          this.innerHTML = originalText;
+          this.classList.remove('opacity-75');
+        }, 2000);
+      }, 1000);
+    });
+  }
+
+  const btnManualBackup = document.getElementById('btn-manual-backup');
+  if (btnManualBackup) {
+    btnManualBackup.addEventListener('click', function() {
+      const originalText = this.innerHTML;
+      this.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span><span>ব্যাকআপ তৈরি হচ্ছে...</span>';
+      this.classList.add('opacity-75');
+      setTimeout(() => {
+        this.innerHTML = '<span class="material-symbols-outlined text-[18px]">verified</span><span>সফলভাবে ক্লাউডে ব্যাকআপ সম্পন্ন!</span>';
+        setTimeout(() => {
+          this.innerHTML = originalText;
+          this.classList.remove('opacity-75');
+        }, 2500);
+      }, 1400);
+    });
+  }
+
+  const btnSaveSettings = document.getElementById('btn-save-settings');
+  if (btnSaveSettings) {
+    btnSaveSettings.addEventListener('click', function() {
+      const originalText = this.innerHTML;
+      this.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span><span>সংরক্ষণ হচ্ছে...</span>';
+      setTimeout(() => {
+        this.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span><span>পরিবর্তনসমূহ সফলভাবে সংরক্ষিত!</span>';
+        setTimeout(() => {
+          this.innerHTML = originalText;
+        }, 2000);
+      }, 700);
+    });
+  }
+</script></main></div></body></html>

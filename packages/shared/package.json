@@ -1,0 +1,17 @@
+{
+  "name": "@smart-mess/shared",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npx tsx --test src/accounting.test.ts"
+  },
+  "dependencies": {
+    "@smart-mess/types": "*",
+    "decimal.js": "^10.4.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html lang="bn"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_blank" name="shell-type"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .grid-pattern {
+      background-image: radial-gradient(rgba(159, 253, 211, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#005d42",
+            "on-primary-fixed": "#002115",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#bdc9c1",
+            "outline": "#6e7a73",
+            "secondary-container": "#86f2e4",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eef0ff",
+            "on-tertiary-fixed-variant": "#004b73",
+            "inverse-primary": "#7bd8b1",
+            "tertiary-container": "#006fa8",
+            "surface": "#faf8ff",
+            "on-surface": "#131b2e",
+            "tertiary-fixed": "#cce5ff",
+            "surface-tint": "#006c4e",
+            "inverse-surface": "#283044",
+            "secondary": "#006a61",
+            "surface-variant": "#dae2fd",
+            "tertiary": "#005683",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "primary-container": "#047857",
+            "on-secondary-fixed": "#00201d",
+            "on-primary-container": "#9ffdd3",
+            "tertiary-fixed-dim": "#93ccff",
+            "surface-container-highest": "#dae2fd",
+            "primary-fixed": "#97f5cc",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#00513a",
+            "on-secondary-fixed-variant": "#005049",
+            "primary-fixed-dim": "#7bd8b1",
+            "on-primary": "#ffffff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "surface-container-low": "#f2f3ff",
+            "secondary-fixed": "#89f5e7",
+            "on-secondary-container": "#006f66",
+            "surface-bright": "#faf8ff",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#001d31",
+            "surface-dim": "#d2d9f4",
+            "on-error": "#ffffff",
+            "surface-container-high": "#e2e7ff",
+            "on-background": "#131b2e",
+            "on-tertiary-container": "#dbecff",
+            "surface-container": "#eaedff",
+            "on-surface-variant": "#3e4943",
+            "background": "#faf8ff"
+          },
+          fontFamily: {
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "display-lg": ["Inter", "sans-serif"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "headline-sm": ["Inter", "sans-serif"],
+            "title-sm": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "title-md": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+<main class="w-full min-h-screen flex flex-col lg:flex-row">
+<!-- LEFT PANEL: Hero / Brand Showcase (50% desktop width, Deep Emerald Green Gradient) -->
+<div class="relative w-full lg:w-1/2 bg-gradient-to-br from-emerald-800 via-[#005d42] to-emerald-950 p-8 sm:p-12 lg:p-16 flex flex-col justify-between text-on-primary overflow-hidden min-h-[560px] lg:min-h-screen">
+<!-- Geometric Grid & Glow Overlay -->
+<div class="absolute inset-0 grid-pattern pointer-events-none opacity-40"></div>
+<div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-400 opacity-20 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-teal-300 opacity-15 blur-3xl pointer-events-none"></div>
+<!-- Left Header / Logo -->
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg shadow-black/10">
+<span class="material-symbols-outlined text-primary-fixed text-28px">apartment</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-2xl font-bold tracking-tight text-white">Smart Mess</span>
+<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary-fixed/20 text-primary-fixed border border-primary-fixed/30">PRO BD</span>
+</div>
+<p class="text-xs text-primary-fixed-dim/90 font-medium tracking-wide">স্মার্ট মেস ম্যানেজমেন্ট সিস্টেম</p>
+</div>
+</div>
+<!-- Prominent Hero Headline -->
+<div class="max-w-xl mt-6 lg:mt-8">
+<div class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full mb-4 text-primary-fixed text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>১০০% ডিজিটাল ও স্বচ্ছ অটোমেশন</span>
+</div>
+<h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight">
+            বাংলাদেশের মেস ও ব্যাচেলর হোস্টেল পরিচালনার আধুনিক ডিজিটাল সমাধান
+          </h1>
+<p class="text-white/80 text-sm sm:text-base mt-3 leading-relaxed">
+            দৈনিক মিল, কাঁচা বাজার অডিট, রুম রেন্ট এবং সদস্যভিত্তিক হিসাব সম্পূর্ণ স্বয়ংক্রিয় ও স্বচ্ছ পদ্ধতিতে ম্যানেজ করুন এক প্ল্যাটফর্মে।
+          </p>
+</div>
+<!-- Feature Benefit Highlights (Lucide / Material Symbols style) -->
+<div class="mt-8 lg:mt-10 space-y-4 max-w-xl">
+<!-- Feature 1 -->
+<div class="flex items-start gap-4 p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm transition-all hover:bg-white/10">
+<div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-primary-fixed flex items-center justify-center shrink-0 border border-emerald-400/20">
+<span class="material-symbols-outlined text-22px">restaurant</span>
+</div>
+<div>
+<h3 class="text-white font-semibold text-sm sm:text-base">স্বয়ংক্রিয় মিল হিসাব ও লাইভ মিল রেট ক্যালকুলেশন</h3>
+<p class="text-white/70 text-xs sm:text-sm mt-0.5">প্রতিবেলা একক ও হাফ মিল এন্ট্রি এবং রিয়েল-টাইম অটো মিল রেট আপডেট।</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="flex items-start gap-4 p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm transition-all hover:bg-white/10">
+<div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-primary-fixed flex items-center justify-center shrink-0 border border-emerald-400/20">
+<span class="material-symbols-outlined text-22px">receipt_long</span>
+</div>
+<div>
+<h3 class="text-white font-semibold text-sm sm:text-base">ডিজিটাল বাজার ভাউচার ও রসিদ অডিট</h3>
+<p class="text-white/70 text-xs sm:text-sm mt-0.5">বাজার খরচের ছবি ভাউচারসহ আপলোড, ক্যাটাগরি বিশ্লেষণ ও তাৎক্ষণিক অডিট।</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="flex items-start gap-4 p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm transition-all hover:bg-white/10">
+<div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-primary-fixed flex items-center justify-center shrink-0 border border-emerald-400/20">
+<span class="material-symbols-outlined text-22px">account_balance_wallet</span>
+</div>
+<div>
+<h3 class="text-white font-semibold text-sm sm:text-base">স্বচ্ছ মেম্বার ব্যালেন্স ও মাসিক ফাইনাল হিসাব শিট</h3>
+<p class="text-white/70 text-xs sm:text-sm mt-0.5">সদস্যদের নগদ ও অনলাইন জমার হিসাব এবং এক ক্লিকে পূর্ণাঙ্গ মাসিক পিডিএফ শিট।</p>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="flex items-start gap-4 p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm transition-all hover:bg-white/10">
+<div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-primary-fixed flex items-center justify-center shrink-0 border border-emerald-400/20">
+<span class="material-symbols-outlined text-22px">notifications_active</span>
+</div>
+<div>
+<h3 class="text-white font-semibold text-sm sm:text-base">এসএমএস ও অ্যাপের মাধ্যমে মিল লক ডেডলাইন রিমাইন্ডার</h3>
+<p class="text-white/70 text-xs sm:text-sm mt-0.5">নির্দিষ্ট কাট-অফ টাইমে স্বয়ংক্রিয় অ্যালার্ট ও মিস মিলের ঝামেলা থেকে চিরতরে মুক্তি।</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Social Proof Bar -->
+<div class="relative z-10 mt-8 pt-6 border-t border-white/15">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="flex -space-x-2 shrink-0 overflow-hidden">
+<div class="w-8 h-8 rounded-full bg-emerald-400 text-emerald-950 flex items-center justify-center font-bold text-xs ring-2 ring-emerald-900">ঢা</div>
+<div class="w-8 h-8 rounded-full bg-teal-300 text-teal-950 flex items-center justify-center font-bold text-xs ring-2 ring-emerald-900">চ</div>
+<div class="w-8 h-8 rounded-full bg-cyan-200 text-cyan-950 flex items-center justify-center font-bold text-xs ring-2 ring-emerald-900">রা</div>
+<div class="w-8 h-8 rounded-full bg-white text-primary flex items-center justify-center font-bold text-xs ring-2 ring-emerald-900">সি</div>
+</div>
+<div>
+<p class="text-xs sm:text-sm font-semibold text-white">১৬,৫০০+ সক্রিয় মেস ও ব্যাচেলর মেম্বার</p>
+<p class="text-xs text-white/70">ঢাকা, চট্টগ্রাম, রাজশাহী সহ সমগ্র বাংলাদেশে বিশ্বস্ত</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-primary-fixed">
+<span class="material-symbols-outlined text-sm text-yellow-300">star</span>
+<span class="font-semibold text-white">৪.৯/৫</span>
+<span class="text-white/60">(৩,৪০০+ রিভিউ)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: Authentication & Onboarding Form (50% desktop width, bg-slate-50 / white clean container) -->
+<div class="w-full lg:w-1/2 bg-slate-50/70 flex flex-col justify-between p-6 sm:p-10 lg:p-14 min-h-screen">
+<!-- Top Bar: Support Help link & Language Switcher -->
+<div class="flex items-center justify-between w-full max-w-xl mx-auto">
+<a class="inline-flex items-center gap-1.5 text-xs font-medium text-outline hover:text-primary transition-colors" href="javascript:void(0)" onclick="alert('সহায়তার জন্য কল করুন: 09612-XXXXXX অথবা ইমেইল করুন support@smartmess.com')">
+<span class="material-symbols-outlined text-base">help_outline</span>
+<span id="text-support">হেল্প ও সাপোর্ট</span>
+</a>
+<!-- Language Switcher Pill -->
+<div class="inline-flex p-1 bg-surface-container rounded-full border border-outline-variant/30" id="lang-switch-container">
+<button class="px-3 py-1 rounded-full font-label-sm bg-primary text-on-primary transition-all text-xs font-semibold shadow-xs" id="lang-bn" onclick="switchLanguage('bn')" type="button">
+            বাংলা
+          </button>
+<button class="px-3 py-1 rounded-full font-label-sm text-on-surface-variant hover:text-on-surface transition-all text-xs font-medium" id="lang-en" onclick="switchLanguage('en')" type="button">
+            ENG
+          </button>
+</div>
+</div>
+<!-- Centered Auth Card Container -->
+<div class="w-full max-w-md mx-auto my-auto py-6">
+<div class="bg-surface-container-lowest p-6 sm:p-8 rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-200/60">
+<!-- Header and Mode Switch -->
+<div class="text-left mb-6">
+<h2 class="text-2xl font-bold text-on-surface tracking-tight" id="form-heading">স্বাগতম!</h2>
+<p class="text-sm text-on-surface-variant mt-1" id="form-subheading">আপনার মোবাইল নম্বর বা ইমেইল দিয়ে অ্যাকাউন্টে প্রবেশ করুন</p>
+<!-- Tab Switcher -->
+<div class="flex mt-5 p-1 bg-surface-container rounded-xl border border-surface-container-high">
+<button class="flex-1 py-2 text-center text-sm font-semibold rounded-lg bg-surface-container-lowest text-primary shadow-sm transition-all" id="tab-login" onclick="toggleAuthTab('login')" type="button">
+                লগইন (Sign In)
+              </button>
+<button class="flex-1 py-2 text-center text-sm font-semibold rounded-lg text-on-surface-variant hover:text-on-surface transition-all" id="tab-register" onclick="toggleAuthTab('register')" type="button">
+                নতুন রেজিস্ট্রেশন (Register)
+              </button>
+</div>
+</div>
+<!-- Auth Form -->
+<form class="space-y-4" id="auth-form" onsubmit="event.preventDefault(); simulateAuth();">
+<!-- Full Name (Only for Registration) -->
+<div class="hidden flex-col gap-1.5" id="field-fullname">
+<label class="text-xs font-semibold text-on-surface" id="label-fullname">আপনার পুরো নাম (Full Name)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[20px]">person</span>
+<input class="w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-outline-variant/60 rounded-lg text-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" id="input-fullname" placeholder="মেস ম্যানেজারের বা সদস্যের নাম" type="text"/>
+</div>
+</div>
+<!-- Phone or Email Field with BD Prefix -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface" id="label-identifier">মোবাইল নম্বর অথবা ইমেইল</label>
+<div class="relative flex items-center">
+<div class="absolute left-3 flex items-center gap-1.5 pointer-events-none border-r border-slate-300 pr-2.5">
+<span class="material-symbols-outlined text-on-surface-variant text-base">call</span>
+<span class="text-xs font-bold text-on-surface-variant">+880</span>
+</div>
+<input class="w-full pl-24 pr-3 py-2.5 bg-slate-50 border border-outline-variant/60 rounded-lg text-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-mono" id="input-identifier" placeholder="17XX-XXXXXX" required="" type="text" value="1711000000"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface" id="label-password">গোপন পাসওয়ার্ড</label>
+<div class="relative flex items-center">
+<div class="absolute left-3 text-on-surface-variant pointer-events-none">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<input class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-outline-variant/60 rounded-lg text-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" id="input-password" placeholder="••••••••" required="" type="password" value="secret123"/>
+<button aria-label="Toggle password visibility" class="absolute right-3 text-on-surface-variant hover:text-on-surface focus:outline-none" onclick="togglePasswordVisibility()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Extras: Remember Me & Forgot Password -->
+<div class="flex items-center justify-between text-xs pt-1">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary border-slate-300 focus:ring-primary/20" type="checkbox"/>
+<span class="text-on-surface-variant" id="text-remember">পাসওয়ার্ড মনে রাখুন</span>
+</label>
+<a class="text-primary hover:text-emerald-800 font-semibold transition-colors" href="javascript:void(0)" id="link-forgot" onclick="alert('আপনার নিবন্ধিত মোবাইল নম্বরে ওটিপি কোড পাঠানো হয়েছে।')">
+                পাসওয়ার্ড ভুলে গেছেন?
+              </a>
+</div>
+<!-- Primary CTA Button (Deep Emerald Green) -->
+<button class="w-full py-2.5 px-4 bg-primary hover:bg-emerald-800 text-on-primary rounded-lg font-semibold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all mt-2" id="btn-submit" type="submit">
+<span class="material-symbols-outlined text-[20px]">login</span>
+<span id="submit-text">লগইন করুন (Sign In)</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="relative flex py-4 items-center">
+<div class="flex-grow bg-slate-200 h-[1px]"></div>
+<span class="flex-shrink mx-3 text-xs font-semibold text-on-surface-variant uppercase tracking-wider" id="text-divider">অথবা সরাসরি যোগ দিন</span>
+<div class="flex-grow bg-slate-200 h-[1px]"></div>
+</div>
+<!-- Fast-track actions grid (2 columns) -->
+<div class="grid grid-cols-2 gap-3">
+<button class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-primary/50 hover:bg-emerald-50/50 flex flex-col sm:flex-row items-center sm:items-start gap-2.5 text-center sm:text-left transition-all group" onclick="handleQuickAction('create')" type="button">
+<div class="w-9 h-9 rounded-lg bg-emerald-100 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add_home</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface text-xs leading-tight" id="btn-create-mess">মেস তৈরি করুন</div>
+<div class="text-[11px] text-on-surface-variant mt-0.5" id="btn-create-desc">নতুন ম্যানেজার একাউন্ট</div>
+</div>
+</button>
+<button class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-secondary/50 hover:bg-teal-50/50 flex flex-col sm:flex-row items-center sm:items-start gap-2.5 text-center sm:text-left transition-all group" onclick="handleQuickAction('invite')" type="button">
+<div class="w-9 h-9 rounded-lg bg-teal-100 text-secondary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">vpn_key</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface text-xs leading-tight" id="btn-invite-mess">ইনভাইট কোড দিয়ে যুক্ত হন</div>
+<div class="text-[11px] text-on-surface-variant mt-0.5" id="btn-invite-desc">মেস কোড দিয়ে যোগ দিন</div>
+</div>
+</button>
+</div>
+<!-- Quick One-Click Demo Login Box -->
+<div class="mt-4 p-3 rounded-xl bg-surface-container border border-surface-container-high text-center">
+<div class="flex items-center justify-center gap-1.5 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[16px] text-primary">play_circle</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface" id="demo-title">এক ক্লিকে পরীক্ষামূলক টেস্ট লগইন</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<button class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-primary hover:bg-primary hover:text-white transition-all shadow-xs" onclick="fillDemo('01711000000', 'ম্যানেজার')" type="button">
+                ম্যানেজার: <span class="font-mono">01711-000000</span>
+</button>
+<button class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-secondary hover:bg-secondary hover:text-white transition-all shadow-xs" onclick="fillDemo('01811000000', 'মেম্বার')" type="button">
+                মেম্বার: <span class="font-mono">01811-000000</span>
+</button>
+</div>
+</div>
+<!-- Toast notification -->
+<div class="hidden mt-3 p-2.5 rounded-lg bg-primary text-on-primary text-xs font-medium text-center shadow-lg transition-all" id="toast-message">
+            সফলভাবে সিস্টেমে লগইন হচ্ছে... অপেক্ষা করুন।
+          </div>
+</div>
+</div>
+<!-- Bottom footer note -->
+<div class="w-full max-w-md mx-auto text-center text-xs text-on-surface-variant/80 pt-4">
+<span>© ২০২৫ Smart Mess BD • সর্বস্বত্ব সংরক্ষিত</span>
+</div>
+</div>
+</main>
+<script>
+    let currentLanguage = 'bn';
+    let currentTab = 'login';
+
+    function switchLanguage(lang) {
+      currentLanguage = lang;
+      const btnBn = document.getElementById('lang-bn');
+      const btnEn = document.getElementById('lang-en');
+
+      if (lang === 'bn') {
+        btnBn.className = "px-3 py-1 rounded-full font-label-sm bg-primary text-on-primary transition-all text-xs font-semibold shadow-xs";
+        btnEn.className = "px-3 py-1 rounded-full font-label-sm text-on-surface-variant hover:text-on-surface transition-all text-xs font-medium";
+        
+        document.getElementById('text-support').innerText = 'হেল্প ও সাপোর্ট';
+        document.getElementById('form-heading').innerText = currentTab === 'login' ? 'স্বাগতম!' : 'নতুন মেস অ্যাকাউন্ট তৈরি করুন';
+        document.getElementById('form-subheading').innerText = currentTab === 'login' ? 'আপনার মোবাইল নম্বর বা ইমেইল দিয়ে অ্যাকাউন্টে প্রবেশ করুন' : 'ঝামেলামুক্ত মেস পরিচালনার জন্য নিবন্ধন সম্পন্ন করুন';
+        document.getElementById('tab-login').innerText = 'লগইন (Sign In)';
+        document.getElementById('tab-register').innerText = 'নতুন রেজিস্ট্রেশন (Register)';
+        document.getElementById('label-identifier').innerText = 'মোবাইল নম্বর অথবা ইমেইল';
+        document.getElementById('label-password').innerText = 'গোপন পাসওয়ার্ড';
+        document.getElementById('text-remember').innerText = 'পাসওয়ার্ড মনে রাখুন';
+        document.getElementById('link-forgot').innerText = 'পাসওয়ার্ড ভুলে গেছেন?';
+        document.getElementById('submit-text').innerText = currentTab === 'login' ? 'লগইন করুন (Sign In)' : 'নিবন্ধন করুন (Create Account)';
+        document.getElementById('text-divider').innerText = 'অথবা সরাসরি যোগ দিন';
+        document.getElementById('btn-create-mess').innerText = 'মেস তৈরি করুন';
+        document.getElementById('btn-create-desc').innerText = 'নতুন ম্যানেজার একাউন্ট';
+        document.getElementById('btn-invite-mess').innerText = 'ইনভাইট কোড দিয়ে যুক্ত হন';
+        document.getElementById('btn-invite-desc').innerText = 'মেস কোড দিয়ে যোগ দিন';
+        document.getElementById('demo-title').innerText = 'এক ক্লিকে পরীক্ষামূলক টেস্ট লগইন';
+      } else {
+        btnEn.className = "px-3 py-1 rounded-full font-label-sm bg-primary text-on-primary transition-all text-xs font-semibold shadow-xs";
+        btnBn.className = "px-3 py-1 rounded-full font-label-sm text-on-surface-variant hover:text-on-surface transition-all text-xs font-medium";
+        
+        document.getElementById('text-support').innerText = 'Help & Support';
+        document.getElementById('form-heading').innerText = currentTab === 'login' ? 'Welcome Back!' : 'Create Smart Mess Account';
+        document.getElementById('form-subheading').innerText = currentTab === 'login' ? 'Sign in using your mobile number or email' : 'Register to streamline mess & meal operations';
+        document.getElementById('tab-login').innerText = 'Sign In';
+        document.getElementById('tab-register').innerText = 'Register';
+        document.getElementById('label-identifier').innerText = 'Mobile Number or Email';
+        document.getElementById('label-password').innerText = 'Password';
+        document.getElementById('text-remember').innerText = 'Remember Me';
+        document.getElementById('link-forgot').innerText = 'Forgot Password?';
+        document.getElementById('submit-text').innerText = currentTab === 'login' ? 'Sign In' : 'Create Account';
+        document.getElementById('text-divider').innerText = 'OR JOIN DIRECTLY';
+        document.getElementById('btn-create-mess').innerText = 'Create New Mess';
+        document.getElementById('btn-create-desc').innerText = 'Manager Registration';
+        document.getElementById('btn-invite-mess').innerText = 'Join via Invite Code';
+        document.getElementById('btn-invite-desc').innerText = 'Join with room code';
+        document.getElementById('demo-title').innerText = 'Instant One-Click Demo Credentials';
+      }
+    }
+
+    function toggleAuthTab(tab) {
+      currentTab = tab;
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const fieldFullName = document.getElementById('field-fullname');
+      const submitText = document.getElementById('submit-text');
+
+      if (tab === 'login') {
+        tabLogin.className = "flex-1 py-2 text-center text-sm font-semibold rounded-lg bg-surface-container-lowest text-primary shadow-sm transition-all";
+        tabRegister.className = "flex-1 py-2 text-center text-sm font-semibold rounded-lg text-on-surface-variant hover:text-on-surface transition-all";
+        fieldFullName.classList.add('hidden');
+        fieldFullName.classList.remove('flex');
+        submitText.innerText = currentLanguage === 'bn' ? 'লগইন করুন (Sign In)' : 'Sign In';
+        document.getElementById('form-heading').innerText = currentLanguage === 'bn' ? 'স্বাগতম!' : 'Welcome Back!';
+      } else {
+        tabRegister.className = "flex-1 py-2 text-center text-sm font-semibold rounded-lg bg-surface-container-lowest text-primary shadow-sm transition-all";
+        tabLogin.className = "flex-1 py-2 text-center text-sm font-semibold rounded-lg text-on-surface-variant hover:text-on-surface transition-all";
+        fieldFullName.classList.remove('hidden');
+        fieldFullName.classList.add('flex');
+        submitText.innerText = currentLanguage === 'bn' ? 'নিবন্ধন করুন (Create Account)' : 'Create Account';
+        document.getElementById('form-heading').innerText = currentLanguage === 'bn' ? 'নতুন মেস অ্যাকাউন্ট তৈরি করুন' : 'Create Account';
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const pwdInput = document.getElementById('input-password');
+      const eyeIcon = document.getElementById('eye-icon');
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        eyeIcon.innerText = 'visibility_off';
+      } else {
+        pwdInput.type = 'password';
+        eyeIcon.innerText = 'visibility';
+      }
+    }
+
+    function fillDemo(number, role) {
+      const inputIdentifier = document.getElementById('input-identifier');
+      const inputPassword = document.getElementById('input-password');
+      inputIdentifier.value = number;
+      inputPassword.value = 'demo12345';
+      
+      if (currentTab !== 'login') {
+        toggleAuthTab('login');
+      }
+
+      const toast = document.getElementById('toast-message');
+      toast.innerText = role + ' ক্রেডেনশিয়াল পূরণ করা হয়েছে!';
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2500);
+    }
+
+    function handleQuickAction(type) {
+      if (type === 'create') {
+        toggleAuthTab('register');
+        document.getElementById('input-fullname').focus();
+      } else {
+        const inviteCode = prompt(currentLanguage === 'bn' ? 'আপনার মেসে যোগদানের ৬ ডিজিটের ইনভাইট কোড লিখুন:' : 'Enter 6-digit mess invitation code:');
+        if (inviteCode) {
+          alert(currentLanguage === 'bn' ? 'কোড ' + inviteCode + ' যাচাই করা হচ্ছে... মেস পেজে নিয়ে যাওয়া হচ্ছে।' : 'Validating code ' + inviteCode + '... Redirecting.');
+        }
+      }
+    }
+
+    function simulateAuth() {
+      const toast = document.getElementById('toast-message');
+      toast.innerText = currentLanguage === 'bn' ? 'সফলভাবে যাচাই করা হয়েছে! ড্যাশবোর্ডে প্রবেশ করা হচ্ছে...' : 'Authenticated successfully! Redirecting to dashboard...';
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
+</body></html>

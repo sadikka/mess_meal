@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+
+<html lang="bn"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_blank" name="shell-type"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .grid-pattern {
+      background-image: radial-gradient(rgba(159, 253, 211, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#005d42",
+            "on-primary-fixed": "#002115",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#bdc9c1",
+            "outline": "#6e7a73",
+            "secondary-container": "#86f2e4",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eef0ff",
+            "on-tertiary-fixed-variant": "#004b73",
+            "inverse-primary": "#7bd8b1",
+            "tertiary-container": "#006fa8",
+            "surface": "#faf8ff",
+            "on-surface": "#131b2e",
+            "tertiary-fixed": "#cce5ff",
+            "surface-tint": "#006c4e",
+            "inverse-surface": "#283044",
+            "secondary": "#006a61",
+            "surface-variant": "#dae2fd",
+            "tertiary": "#005683",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "primary-container": "#047857",
+            "on-secondary-fixed": "#00201d",
+            "on-primary-container": "#9ffdd3",
+            "tertiary-fixed-dim": "#93ccff",
+            "surface-container-highest": "#dae2fd",
+            "primary-fixed": "#97f5cc",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#00513a",
+            "on-secondary-fixed-variant": "#005049",
+            "primary-fixed-dim": "#7bd8b1",
+            "on-primary": "#ffffff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "surface-container-low": "#f2f3ff",
+            "secondary-fixed": "#89f5e7",
+            "on-secondary-container": "#006f66",
+            "surface-bright": "#faf8ff",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#001d31",
+            "surface-dim": "#d2d9f4",
+            "on-error": "#ffffff",
+            "surface-container-high": "#e2e7ff",
+            "on-background": "#131b2e",
+            "on-tertiary-container": "#dbecff",
+            "surface-container": "#eaedff",
+            "on-surface-variant": "#3e4943",
+            "background": "#faf8ff"
+          },
+          fontFamily: {
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "display-lg": ["Inter", "sans-serif"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "headline-sm": ["Inter", "sans-serif"],
+            "title-sm": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "title-md": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+<main class="w-full min-h-screen flex flex-col lg:flex-row"><div class="flex flex-col w-full">
+<div class="w-full min-h-screen flex flex-col lg:flex-row">
+<!-- LEFT COLUMN (50% Desktop, Rich Emerald Atmosphere) -->
+<div class="w-full lg:w-1/2 bg-primary text-on-primary flex flex-col justify-between p-8 lg:p-14 relative overflow-hidden">
+<!-- Background Ambient Rings & Glows -->
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-primary-container/40 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-20 bottom-12 w-80 h-80 rounded-full bg-secondary-container/20 blur-2xl pointer-events-none"></div>
+<!-- Top Branding Section -->
+<div class="relative z-10 flex flex-col gap-6">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-on-primary/10 flex items-center justify-center text-on-primary shadow-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">apartment</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm tracking-tight text-on-primary block font-bold">Smart Mess PRO</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">কমিউনিটি মেস অটোমেশন সিস্টেম</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-on-primary/10 backdrop-blur-sm text-on-primary text-label-sm font-label-sm">
+<span class="w-2 h-2 rounded-full bg-on-primary-container animate-pulse"></span>
+<span id="txt-badge-status">সিস্টেম লাইভ ও এনক্রিপ্টেড</span>
+</div>
+</div>
+<!-- Headline & Editorial Narrative -->
+<div class="mt-6 space-y-3">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed block" id="txt-left-subtitle">মেম্বার অনবোর্ডিং পোর্টাল</span>
+<h1 class="font-display-lg text-display-lg font-bold tracking-tight text-on-primary leading-tight" id="txt-left-headline">
+            সহজেই যোগ দিন<br/>আপনার নতুন মেসে
+          </h1>
+<p class="font-body-md text-body-md text-on-primary/80 max-w-lg leading-relaxed" id="txt-left-desc">
+            ম্যানেজার বা রুমমেট প্রেরিত ৬-৮ ডিজিটের অনন্য ইনভাইটেশন কোড দিয়ে মাত্র এক মিনিটে আপনার মেস প্রোফাইল সক্রিয় করুন।
+          </p>
+</div>
+<!-- Dynamic Value Proposition Cards -->
+<div class="grid grid-cols-1 gap-3.5 pt-4">
+<!-- Feature 1 -->
+<div class="p-4 rounded-xl bg-on-primary/10 backdrop-blur-md shadow-sm transition hover:bg-on-primary/15 flex items-start gap-4">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">meeting_room</span>
+</div>
+<div class="space-y-1">
+<h2 class="font-title-sm text-title-sm text-on-primary font-semibold" id="feat-1-title">তাত্ক্ষণিক মিল ও সিট অ্যাসাইনমেন্ট</h2>
+<p class="font-body-sm text-body-sm text-on-primary/75" id="feat-1-desc">ইনভাইট গ্রহণ করার সাথে সাথেই আপনার নির্বাচিত রুম ও সিট স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="p-4 rounded-xl bg-on-primary/10 backdrop-blur-md shadow-sm transition hover:bg-on-primary/15 flex items-start gap-4">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+</div>
+<div class="space-y-1">
+<h2 class="font-title-sm text-title-sm text-on-primary font-semibold" id="feat-2-title">স্বচ্ছ মিল খাতা ও হিসাব নিরীক্ষা</h2>
+<p class="font-body-sm text-body-sm text-on-primary/75" id="feat-2-desc">প্রতিদিনের মিল রেট, বাজার হিসাব এবং জমা টাকার ব্যালেন্স নিজের ফোনে সরাসরি নিরীক্ষা করুন।</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="p-4 rounded-xl bg-on-primary/10 backdrop-blur-md shadow-sm transition hover:bg-on-primary/15 flex items-start gap-4">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div class="space-y-1">
+<h2 class="font-title-sm text-title-sm text-on-primary font-semibold" id="feat-3-title">বিকাশ ও নগদে ডিজিটাল ডিপোজিট</h2>
+<p class="font-body-sm text-body-sm text-on-primary/75" id="feat-3-desc">কোনো লুকানো খরচ বা ভুল হিসাব ছাড়া সরাসরি ম্যানেজারের কাছে জমা ভাউচার পাঠান।</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Trust Indicator Footer -->
+<div class="relative z-10 pt-8 mt-6">
+<div class="flex items-center gap-3">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-xs text-primary shadow-xs">R</div>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center font-bold text-xs text-on-secondary-container shadow-xs">S</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center font-bold text-xs text-primary shadow-xs">T</div>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-xs text-on-primary-fixed shadow-xs">+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="text-amber-300 material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-amber-300 material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-amber-300 material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-amber-300 material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-amber-300 material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star_half</span>
+<span class="font-label-sm text-label-sm text-on-primary font-bold ml-1">৪.৯ / ৫.০</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-primary/70" id="txt-trust-stat">১৬,৫০০+ মেস মেম্বারদের আস্থা • ঢাকা ও সকল বিভাগীয় ক্যাম্পাস</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (50% Desktop, Focused Onboarding Application Card) -->
+<div class="w-full lg:w-1/2 bg-surface-container-low flex flex-col justify-between p-6 sm:p-10 lg:p-12 overflow-y-auto">
+<!-- Top Action Bar -->
+<div class="w-full max-w-xl mx-auto flex items-center justify-between pb-6">
+<a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary font-medium hover:underline transition" href="#">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+<span id="btn-back">লগইন পেজে ফিরে যান</span>
+</a>
+<!-- Language Pill Switcher -->
+<div class="inline-flex p-1 rounded-full bg-surface-container shadow-xs">
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary transition font-semibold shadow-xs" id="toggle-bn" onclick="setLang('bn')" type="button">বাংলা</button>
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition font-medium" id="toggle-en" onclick="setLang('en')" type="button">English</button>
+</div>
+</div>
+<!-- Main Form Wrapper Container -->
+<div class="w-full max-w-xl mx-auto flex flex-col gap-6">
+<!-- Progress Steps -->
+<div class="w-full bg-surface-container-lowest p-3 rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-2 flex-1">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs shadow-xs">১</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-primary" id="step-1-title">ইনভাইট কোড</span>
+<span class="text-[10px] text-on-surface-variant" id="step-1-sub">ভেরিফিকেশন সম্পন্ন</span>
+</div>
+</div>
+<div class="w-8 h-0.5 bg-primary/30 mx-1"></div>
+<div class="flex items-center gap-2 flex-1">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs shadow-xs">২</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-primary" id="step-2-title">প্রোফাইল ও রুম</span>
+<span class="text-[10px] text-on-surface-variant" id="step-2-sub">চলমান ধাপ</span>
+</div>
+</div>
+<div class="w-8 h-0.5 bg-surface-container mx-1"></div>
+<div class="flex items-center gap-2 flex-1 opacity-60">
+<div class="w-7 h-7 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-bold text-xs">৩</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-medium text-on-surface" id="step-3-title">মেস এন্ট্রি</span>
+<span class="text-[10px] text-on-surface-variant" id="step-3-sub">চূড়ান্ত প্রস্তুতি</span>
+</div>
+</div>
+</div>
+<!-- Main Form Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+<!-- Card Header -->
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">vpn_key</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface" id="form-card-title">ইনভাইটেশন কোড প্রবেশ করান</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1" id="form-card-sub">
+                আপনার মেস ম্যানেজারের দেওয়া ইউনিক ৬ বা ৮ ডিজিটের কোডটি লিখুন (যেমন: MS-7842 বা KHL-9012)
+              </p>
+</div>
+</div>
+<!-- Code Input Group -->
+<div class="space-y-1.5">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold flex items-center justify-between" for="invite-code-input" id="lbl-code">
+<span>ইনভাইটেশন কোড (Invite Code)</span>
+<span class="text-primary cursor-pointer hover:underline text-xs lowercase font-normal" id="btn-paste-code" onclick="pasteSampleCode()">নমুনা কোড বসান</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl">tag</span>
+<input class="w-full pl-11 pr-28 py-3 rounded-lg bg-surface text-on-surface font-title-md text-title-md tracking-wider uppercase font-semibold focus:outline-none focus:ring-2 focus:ring-primary shadow-xs transition" id="invite-code-input" placeholder="e.g. MS-7842-DH" type="text" uppercase="" value="MS-7842-DH"/>
+<button class="absolute right-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition shadow-xs" onclick="verifyCode()" type="button">
+<span id="btn-verify-text">যাচাই করুন</span>
+</button>
+</div>
+</div>
+<!-- Live Verified Mess Profile Badge / Card -->
+<div class="rounded-xl bg-surface-container p-4.5 space-y-3.5">
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-on-primary-container text-on-primary-fixed font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-sm font-bold">check_circle</span>
+<span id="tag-verified">ভেরিফায়েড মেস</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="tag-location">মিরপুর-১০, ঢাকা</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-title-md text-title-md font-bold text-on-surface" id="mess-name">সততা ছাত্রাবাস ও মেস</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">person</span>
+<span id="mess-mgr">তানভীর আহমেদ (ম্যানেজার) • ০১৯১১-২২৩৬৪৪</span>
+</p>
+</div>
+<!-- Stats Row -->
+<div class="grid grid-cols-2 gap-3 pt-2">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant block" id="lbl-capacity">বর্তমান মেম্বার ও সিট</span>
+<span class="font-title-sm text-title-sm font-bold text-on-surface" id="val-capacity">১৪/২০ জন (৬টি সিট খালি)</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant block" id="lbl-mealrate">চলতি মিল রেট</span>
+<span class="font-title-sm text-title-sm font-bold text-primary" id="val-mealrate">৳ ৪৫.২০ / মিল</span>
+</div>
+</div>
+</div>
+<!-- Member Details & Room Onboarding Fields -->
+<div class="space-y-4 pt-1">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm font-medium text-on-surface-variant block" id="lbl-name">মেম্বার পুরো নাম</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-lg">badge</span>
+<input class="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-primary shadow-xs" id="member-name" type="text" value="মোঃ রাকিব হাসান"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm font-medium text-on-surface-variant block" id="lbl-mobile">মোবাইল নম্বর</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-lg">phone_android</span>
+<input class="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-primary shadow-xs" id="member-phone" type="text" value="+880 1823-998822"/>
+</div>
+</div>
+</div>
+<!-- Seat Selection Dropdown -->
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm font-medium text-on-surface-variant block" id="lbl-room">রুম ও সিট নির্বাচন করুন</label>
+<div class="relative">
+<select class="w-full px-3 py-2.5 text-sm rounded-lg bg-surface text-on-surface appearance-none focus:outline-none focus:ring-1 focus:ring-primary shadow-xs pr-10 cursor-pointer" id="seat-dropdown">
+<option selected="" value="202-B">রুম ২০২ (সিট-খ) - ৩ সিটের রুম (৳৪,৫০০/মাস সিট ভাড়া)</option>
+<option value="203-A">রুম ২০৩ (সিট-ক) - ২ সিটের মাস্টার রুম (৳৫,২০০/মাস সিট ভাড়া)</option>
+<option value="301-C">রুম ৩০১ (সিট-গ) - ৪ সিটের বাজেট রুম (৳৩,৮০০/মাস সিট ভাড়া)</option>
+<option value="104-A">রুম ১০৪ (সিট-ক) - সিঙ্গল রুম (৳৭,৫০০/মাস সিট ভাড়া)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-xl">expand_more</span>
+</div>
+</div>
+<!-- Initial Bazar Deposit -->
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm font-medium text-on-surface-variant block" id="lbl-deposit">প্রাথমিক সিকিউরিটি ও বাজার জমা</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-semibold text-primary">৳</span>
+<input class="w-full pl-8 pr-3 py-2 text-sm rounded-lg bg-surface text-on-surface font-semibold focus:outline-none focus:ring-1 focus:ring-primary shadow-xs" id="member-deposit" type="text" value="২,০০০"/>
+<span class="absolute right-3 font-body-sm text-body-sm text-on-surface-variant" id="deposit-desc">চলতি মাসের অগ্রিম বাজার জমা</span>
+</div>
+</div>
+</div>
+<!-- Primary Submit Action -->
+<div class="space-y-3 pt-2">
+<button class="w-full py-3.5 px-6 rounded-xl bg-primary text-on-primary font-title-sm text-title-sm font-semibold hover:bg-primary-container transition flex items-center justify-center gap-2 shadow-md" onclick="submitJoinMess()" type="button">
+<span id="btn-submit-text">মেসে যোগদান নিশ্চিত করুন (Confirm &amp; Join Mess)</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<!-- Feedback Notification Toast (Hidden by default) -->
+<div class="hidden p-3 rounded-lg bg-primary text-on-primary font-body-sm text-body-sm text-center shadow-md animate-fade" id="action-toast">
+              অভিনন্দন! আপনি সফলভাবে 'সততা ছাত্রাবাস ও মেস'-এ যুক্ত হয়েছেন। ড্যাশবোর্ডে প্রবেশ করা হচ্ছে...
+            </div>
+</div>
+<!-- Secondary Assistance & Alternate Paths -->
+<div class="pt-2 border-t-0 space-y-2 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="txt-nocode">
+              আপনার কাছে কোনো কোড নেই? আপনার মেস ম্যানেজারকে ইনভাইট লিংক পাঠাতে অনুরোধ করুন।
+            </p>
+<p class="font-body-sm text-body-sm font-medium text-primary">
+<a class="hover:underline inline-flex items-center gap-1" href="#">
+<span id="txt-createnew">অথবা নতুন মেস খুলতে চান? নতুন মেস রেজিস্টার করুন</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</p>
+</div>
+</div>
+</div>
+<!-- Footer Legal & Copyright -->
+<div class="w-full max-w-xl mx-auto pt-8 pb-2 text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant block" id="txt-copyright">
+          © ২০২৫ স্মার্ট মেস বাংলাদেশ (Smart Mess BD) • সর্বস্বত্ব সংরক্ষিত
+        </span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let activeLang = 'bn';
+
+  function setLang(lang) {
+    activeLang = lang;
+    const btnBn = document.getElementById('toggle-bn');
+    const btnEn = document.getElementById('toggle-en');
+
+    if (lang === 'bn') {
+      btnBn.className = "px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary transition font-semibold shadow-xs";
+      btnEn.className = "px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition font-medium";
+
+      document.getElementById('txt-badge-status').innerText = 'সিস্টেম লাইভ ও এনক্রিপ্টেড';
+      document.getElementById('txt-left-subtitle').innerText = 'মেম্বার অনবোর্ডিং পোর্টাল';
+      document.getElementById('txt-left-headline').innerHTML = 'সহজেই যোগ দিন<br/>আপনার নতুন মেসে';
+      document.getElementById('txt-left-desc').innerText = 'ম্যানেজার বা রুমমেট প্রেরিত ৬-৮ ডিজিটের অনন্য ইনভাইটেশন কোড দিয়ে মাত্র এক মিনিটে আপনার মেস প্রোফাইল সক্রিয় করুন।';
+
+      document.getElementById('feat-1-title').innerText = 'তাত্ক্ষণিক মিল ও সিট অ্যাসাইনমেন্ট';
+      document.getElementById('feat-1-desc').innerText = 'ইনভাইট গ্রহণ করার সাথে সাথেই আপনার নির্বাচিত রুম ও সিট স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।';
+      document.getElementById('feat-2-title').innerText = 'স্বচ্ছ মিল খাতা ও হিসাব নিরীক্ষা';
+      document.getElementById('feat-2-desc').innerText = 'প্রতিদিনের মিল রেট, বাজার হিসাব এবং জমা টাকার ব্যালেন্স নিজের ফোনে সরাসরি নিরীক্ষা করুন।';
+      document.getElementById('feat-3-title').innerText = 'বিকাশ ও নগদে ডিজিটাল ডিপোজিট';
+      document.getElementById('feat-3-desc').innerText = 'কোনো লুকানো খরচ বা ভুল হিসাব ছাড়া সরাসরি ম্যানেজারের কাছে জমা ভাউচার পাঠান।';
+      document.getElementById('txt-trust-stat').innerText = '১৬,৫০০+ মেস মেম্বারদের আস্থা • ঢাকা ও সকল বিভাগীয় ক্যাম্পাস';
+
+      document.getElementById('btn-back').innerText = 'লগইন পেজে ফিরে যান';
+      document.getElementById('step-1-title').innerText = 'ইনভাইট কোড';
+      document.getElementById('step-1-sub').innerText = 'ভেরিফিকেশন সম্পন্ন';
+      document.getElementById('step-2-title').innerText = 'প্রোফাইল ও রুম';
+      document.getElementById('step-2-sub').innerText = 'চলমান ধাপ';
+      document.getElementById('step-3-title').innerText = 'মেস এন্ট্রি';
+      document.getElementById('step-3-sub').innerText = 'চূড়ান্ত প্রস্তুতি';
+
+      document.getElementById('form-card-title').innerText = 'ইনভাইটেশন কোড প্রবেশ করান';
+      document.getElementById('form-card-sub').innerText = 'আপনার মেস ম্যানেজারের দেওয়া ইউনিক ৬ বা ৮ ডিজিটের কোডটি লিখুন (যেমন: MS-7842 বা KHL-9012)';
+      document.getElementById('btn-paste-code').innerText = 'নমুনা কোড বসান';
+      document.getElementById('btn-verify-text').innerText = 'যাচাই করুন';
+      document.getElementById('tag-verified').innerText = 'ভেরিফায়েড মেস';
+      document.getElementById('lbl-capacity').innerText = 'বর্তমান মেম্বার ও সিট';
+      document.getElementById('val-capacity').innerText = '১৪/২০ জন (৬টি সিট খালি)';
+      document.getElementById('lbl-mealrate').innerText = 'চলতি মিল রেট';
+      document.getElementById('val-mealrate').innerText = '৳ ৪৫.২০ / মিল';
+
+      document.getElementById('lbl-name').innerText = 'মেম্বার পুরো নাম';
+      document.getElementById('lbl-mobile').innerText = 'মোবাইল নম্বর';
+      document.getElementById('lbl-room').innerText = 'রুম ও সিট নির্বাচন করুন';
+      document.getElementById('lbl-deposit').innerText = 'প্রাথমিক সিকিউরিটি ও বাজার জমা';
+      document.getElementById('deposit-desc').innerText = 'চলতি মাসের অগ্রিম বাজার জমা';
+
+      document.getElementById('btn-submit-text').innerText = 'মেসে যোগদান নিশ্চিত করুন (Confirm & Join Mess)';
+      document.getElementById('txt-nocode').innerText = 'আপনার কাছে কোনো কোড নেই? আপনার মেস ম্যানেজারকে ইনভাইট লিংক পাঠাতে অনুরোধ করুন।';
+      document.getElementById('txt-createnew').innerText = 'অথবা নতুন মেস খুলতে চান? নতুন মেস রেজিস্টার করুন';
+      document.getElementById('txt-copyright').innerText = '© ২০২৫ স্মার্ট মেস বাংলাদেশ (Smart Mess BD) • সর্বস্বত্ব সংরক্ষিত';
+    } else {
+      btnEn.className = "px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary transition font-semibold shadow-xs";
+      btnBn.className = "px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition font-medium";
+
+      document.getElementById('txt-badge-status').innerText = 'System Live & Encrypted';
+      document.getElementById('txt-left-subtitle').innerText = 'MEMBER ONBOARDING PORTAL';
+      document.getElementById('txt-left-headline').innerHTML = 'Join Your Mess<br/>in Under 60 Seconds';
+      document.getElementById('txt-left-desc').innerText = 'Activate your profile instantly with a verified 6-8 character invitation code provided by your manager or roommate.';
+
+      document.getElementById('feat-1-title').innerText = 'Instant Meal & Seat Allocation';
+      document.getElementById('feat-1-desc').innerText = 'Your chosen room & seat will be locked and confirmed the instant you join.';
+      document.getElementById('feat-2-title').innerText = 'Transparent Meal Ledger & Audits';
+      document.getElementById('feat-2-desc').innerText = 'Monitor daily meal rates, bazaar costs, and deposit balances directly on your mobile device.';
+      document.getElementById('feat-3-title').innerText = 'bKash & Nagad Digital Deposit';
+      document.getElementById('feat-3-desc').innerText = 'Transfer advance mess deposits without hidden charges and upload instant receipts.';
+      document.getElementById('txt-trust-stat').innerText = 'Trusted by 16,500+ Mess Members across Bangladesh';
+
+      document.getElementById('btn-back').innerText = 'Back to Sign In';
+      document.getElementById('step-1-title').innerText = '1. Invite Code';
+      document.getElementById('step-1-sub').innerText = 'Verified';
+      document.getElementById('step-2-title').innerText = '2. Profile & Room';
+      document.getElementById('step-2-sub').innerText = 'Current Step';
+      document.getElementById('step-3-title').innerText = '3. Ready to Move';
+      document.getElementById('step-3-sub').innerText = 'Final step';
+
+      document.getElementById('form-card-title').innerText = 'Enter Invitation Code';
+      document.getElementById('form-card-sub').innerText = 'Type the unique 6-8 character code provided by your mess manager (e.g. MS-7842 or KHL-9012)';
+      document.getElementById('btn-paste-code').innerText = 'Paste Demo Code';
+      document.getElementById('btn-verify-text').innerText = 'Verify';
+      document.getElementById('tag-verified').innerText = 'Verified Mess';
+      document.getElementById('lbl-capacity').innerText = 'Capacity & Availability';
+      document.getElementById('val-capacity').innerText = '14/20 Members (6 Seats Open)';
+      document.getElementById('lbl-mealrate').innerText = 'Current Meal Rate';
+      document.getElementById('val-mealrate').innerText = '৳ 45.20 / meal';
+
+      document.getElementById('lbl-name').innerText = 'Full Name';
+      document.getElementById('lbl-mobile').innerText = 'Mobile Number';
+      document.getElementById('lbl-room').innerText = 'Select Room & Bed/Seat';
+      document.getElementById('lbl-deposit').innerText = 'Initial Security / Bazaar Deposit';
+      document.getElementById('deposit-desc').innerText = 'Advance bazaar fund for current month';
+
+      document.getElementById('btn-submit-text').innerText = 'Confirm & Join Mess →';
+      document.getElementById('txt-nocode').innerText = "Don't have an invitation code? Request your manager to share a direct invite link.";
+      document.getElementById('txt-createnew').innerText = 'Want to create a new mess? Register a Manager Account';
+      document.getElementById('txt-copyright').innerText = '© 2025 Smart Mess BD • All Rights Reserved';
+    }
+  }
+
+  function pasteSampleCode() {
+    const input = document.getElementById('invite-code-input');
+    input.value = 'MS-7842-DH';
+    verifyCode();
+  }
+
+  function verifyCode() {
+    const code = document.getElementById('invite-code-input').value.trim();
+    if (!code) {
+      alert(activeLang === 'bn' ? 'অনুগ্রহ করে ইনভাইটেশন কোড লিখুন' : 'Please enter an invitation code');
+      return;
+    }
+    const toast = document.getElementById('action-toast');
+    toast.innerText = activeLang === 'bn' ? `কোড "${code}" সফলভাবে যাচাই করা হয়েছে!` : `Code "${code}" successfully validated!`;
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 2500);
+  }
+
+  function submitJoinMess() {
+    const toast = document.getElementById('action-toast');
+    const name = document.getElementById('member-name').value;
+    toast.innerText = activeLang === 'bn' 
+      ? `অভিনন্দন ${name}! আপনি সফলভাবে যুক্ত হয়েছেন। ড্যাশবোর্ডে প্রবেশ করা হচ্ছে...`
+      : `Congratulations ${name}! You have successfully joined the mess. Redirecting...`;
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 3500);
+  }
+</script></main>
+<script>
+    let currentLanguage = 'bn';
+    let currentTab = 'login';
+
+    function switchLanguage(lang) {
+      currentLanguage = lang;
+      const btnBn = document.getElementById('lang-bn');
+      const btnEn = document.getElementById('lang-en');
+
+      if (lang === 'bn') {
+        btnBn.className = "px-3 py-1 rounded-full font-label-sm bg-primary text-on-primary transition-all text-xs font-semibold shadow-xs";
+        btnEn.className = "px-3 py-1 rounded-full font-label-sm text-on-surface-variant hover:text-on-surface transition-all text-xs font-medium";
+        
+        document.getElementById('text-support').innerText = 'হেল্প ও সাপোর্ট';
+        document.getElementById('form-heading').innerText = currentTab === 'login' ? 'স্বাগতম!' : 'নতুন মেস অ্যাকাউন্ট তৈরি করুন';
+        document.getElementById('form-subheading').innerText = currentTab === 'login' ? 'আপনার মোবাইল নম্বর বা ইমেইল দিয়ে অ্যাকাউন্টে প্রবেশ করুন' : 'ঝামেলামুক্ত মেস পরিচালনার জন্য নিবন্ধন সম্পন্ন করুন';
+        document.getElementById('tab-login').innerText = 'লগইন (Sign In)';
+        document.getElementById('tab-register').innerText = 'নতুন রেজিস্ট্রেশন (Register)';
+        document.getElementById('label-identifier').innerText = 'মোবাইল নম্বর অথবা ইমেইল';
+        document.getElementById('label-password').innerText = 'গোপন পাসওয়ার্ড';
+        document.getElementById('text-remember').innerText = 'পাসওয়ার্ড মনে রাখুন';
+        document.getElementById('link-forgot').innerText = 'পাসওয়ার্ড ভুলে গেছেন?';
+        document.getElementById('submit-text').innerText = currentTab === 'login' ? 'লগইন করুন (Sign In)' : 'নিবন্ধন করুন (Create Account)';
+        document.getElementById('text-divider').innerText = 'অথবা সরাসরি যোগ দিন';
+        document.getElementById('btn-create-mess').innerText = 'মেস তৈরি করুন';
+        document.getElementById('btn-create-desc').innerText = 'নতুন ম্যানেজার একাউন্ট';
+        document.getElementById('btn-invite-mess').innerText = 'ইনভাইট কোড দিয়ে যুক্ত হন';
+        document.getElementById('btn-invite-desc').innerText = 'মেস কোড দিয়ে যোগ দিন';
+        document.getElementById('demo-title').innerText = 'এক ক্লিকে পরীক্ষামূলক টেস্ট লগইন';
+      } else {
+        btnEn.className = "px-3 py-1 rounded-full font-label-sm bg-primary text-on-primary transition-all text-xs font-semibold shadow-xs";
+        btnBn.className = "px-3 py-1 rounded-full font-label-sm text-on-surface-variant hover:text-on-surface transition-all text-xs font-medium";
+        
+        document.getElementById('text-support').innerText = 'Help & Support';
+        document.getElementById('form-heading').innerText = currentTab === 'login' ? 'Welcome Back!' : 'Create Smart Mess Account';
+        document.getElementById('form-subheading').innerText = currentTab === 'login' ? 'Sign in using your mobile number or email' : 'Register to streamline mess & meal operations';
+        document.getElementById('tab-login').innerText = 'Sign In';
+        document.getElementById('tab-register').innerText = 'Register';
+        document.getElementById('label-identifier').innerText = 'Mobile Number or Email';
+        document.getElementById('label-password').innerText = 'Password';
+        document.getElementById('text-remember').innerText = 'Remember Me';
+        document.getElementById('link-forgot').innerText = 'Forgot Password?';
+        document.getElementById('submit-text').innerText = currentTab === 'login' ? 'Sign In' : 'Create Account';
+        document.getElementById('text-divider').innerText = 'OR JOIN DIRECTLY';
+        document.getElementById('btn-create-mess').innerText = 'Create New Mess';
+        document.getElementById('btn-create-desc').innerText = 'Manager Registration';
+        document.getElementById('btn-invite-mess').innerText = 'Join via Invite Code';
+        document.getElementById('btn-invite-desc').innerText = 'Join with room code';
+        document.getElementById('demo-title').innerText = 'Instant One-Click Demo Credentials';
+      }
+    }
+
+    function toggleAuthTab(tab) {
+      currentTab = tab;
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const fieldFullName = document.getElementById('field-fullname');
+      const submitText = document.getElementById('submit-text');
+
+      if (tab === 'login') {
+        tabLogin.className = "flex-1 py-2 text-center text-sm font-semibold rounded-lg bg-surface-container-lowest text-primary shadow-sm transition-all";
+        tabRegister.className = "flex-1 py-2 text-center text-sm font-semibold rounded-lg text-on-surface-variant hover:text-on-surface transition-all";
+        fieldFullName.classList.add('hidden');
+        fieldFullName.classList.remove('flex');
+        submitText.innerText = currentLanguage === 'bn' ? 'লগইন করুন (Sign In)' : 'Sign In';
+        document.getElementById('form-heading').innerText = currentLanguage === 'bn' ? 'স্বাগতম!' : 'Welcome Back!';
+      } else {
+        tabRegister.className = "flex-1 py-2 text-center text-sm font-semibold rounded-lg bg-surface-container-lowest text-primary shadow-sm transition-all";
+        tabLogin.className = "flex-1 py-2 text-center text-sm font-semibold rounded-lg text-on-surface-variant hover:text-on-surface transition-all";
+        fieldFullName.classList.remove('hidden');
+        fieldFullName.classList.add('flex');
+        submitText.innerText = currentLanguage === 'bn' ? 'নিবন্ধন করুন (Create Account)' : 'Create Account';
+        document.getElementById('form-heading').innerText = currentLanguage === 'bn' ? 'নতুন মেস অ্যাকাউন্ট তৈরি করুন' : 'Create Account';
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const pwdInput = document.getElementById('input-password');
+      const eyeIcon = document.getElementById('eye-icon');
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        eyeIcon.innerText = 'visibility_off';
+      } else {
+        pwdInput.type = 'password';
+        eyeIcon.innerText = 'visibility';
+      }
+    }
+
+    function fillDemo(number, role) {
+      const inputIdentifier = document.getElementById('input-identifier');
+      const inputPassword = document.getElementById('input-password');
+      inputIdentifier.value = number;
+      inputPassword.value = 'demo12345';
+      
+      if (currentTab !== 'login') {
+        toggleAuthTab('login');
+      }
+
+      const toast = document.getElementById('toast-message');
+      toast.innerText = role + ' ক্রেডেনশিয়াল পূরণ করা হয়েছে!';
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2500);
+    }
+
+    function handleQuickAction(type) {
+      if (type === 'create') {
+        toggleAuthTab('register');
+        document.getElementById('input-fullname').focus();
+      } else {
+        const inviteCode = prompt(currentLanguage === 'bn' ? 'আপনার মেসে যোগদানের ৬ ডিজিটের ইনভাইট কোড লিখুন:' : 'Enter 6-digit mess invitation code:');
+        if (inviteCode) {
+          alert(currentLanguage === 'bn' ? 'কোড ' + inviteCode + ' যাচাই করা হচ্ছে... মেস পেজে নিয়ে যাওয়া হচ্ছে।' : 'Validating code ' + inviteCode + '... Redirecting.');
+        }
+      }
+    }
+
+    function simulateAuth() {
+      const toast = document.getElementById('toast-message');
+      toast.innerText = currentLanguage === 'bn' ? 'সফলভাবে যাচাই করা হয়েছে! ড্যাশবোর্ডে প্রবেশ করা হচ্ছে...' : 'Authenticated successfully! Redirecting to dashboard...';
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
+</body></html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+
+<html lang="bn"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"background":"#faf8ff","on-secondary-fixed-variant":"#005049","on-error":"#ffffff","error":"#ba1a1a","primary-fixed-dim":"#7bd8b1","on-tertiary-fixed":"#001d31","on-surface":"#131b2e","inverse-on-surface":"#eef0ff","on-background":"#131b2e","on-secondary-fixed":"#00201d","primary-container":"#047857","tertiary-fixed-dim":"#93ccff","surface-variant":"#dae2fd","error-container":"#ffdad6","inverse-surface":"#283044","secondary-container":"#86f2e4","on-error-container":"#93000a","on-primary":"#ffffff","surface":"#faf8ff","tertiary-container":"#006fa8","on-tertiary-container":"#dbecff","secondary-fixed-dim":"#6bd8cb","outline":"#6e7a73","surface-container":"#eaedff","on-tertiary-fixed-variant":"#004b73","inverse-primary":"#7bd8b1","primary":"#005d42","surface-dim":"#d2d9f4","on-surface-variant":"#3e4943","on-secondary":"#ffffff","surface-container-high":"#e2e7ff","outline-variant":"#bdc9c1","surface-container-lowest":"#ffffff","on-primary-fixed-variant":"#00513a","surface-container-low":"#f2f3ff","on-tertiary":"#ffffff","on-primary-fixed":"#002115","on-primary-container":"#9ffdd3","surface-container-highest":"#dae2fd","secondary":"#006a61","secondary-fixed":"#89f5e7","primary-fixed":"#97f5cc","tertiary":"#005683","on-secondary-container":"#006f66","surface-bright":"#faf8ff","surface-tint":"#006c4e","tertiary-fixed":"#cce5ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin-mobile":"1rem","space-lg":"1.5rem","space-sm":"0.5rem","space-xl":"2.5rem","space-md":"1rem","space-xs":"0.25rem","gutter-mobile":"1rem","margin":"2rem","gutter":"1.5rem"},"fontFamily":{"title-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-sm":["Inter"],"display-lg":["Inter"],"headline-lg-mobile":["Inter"],"title-sm":["Inter"],"headline-md":["Inter"],"label-md":["Inter"]},"fontSize":{"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["30px",{"lineHeight":"38px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"display-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-sm":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col flex-1 overflow-y-auto"><div class="p-space-md pb-space-sm"><div class="flex items-center gap-space-sm mb-space-md"><img alt="Smart Mess Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDZAbO7g-dcO00ncvH5ENQevEUvv7bUrfxBb7WeFQYUuB3n9abcEd-tWVFbz_pk-vVcMX9TLwzoQyf3DUmZRNPoKe3251ToGKu_jCrGvmeo9b0DCLBNvzzujB9dWv3pVCd4abAwCtXUGKyK9M1vZz2YrEQzZloVL36UeWqSIbo_djcI4FHbgkBMwu6DWZ59qJl_JuOK8DCo8fLCRfH-u2jINO__xSOy-FPJT-H4BdoG"/><div class="flex flex-col"><span class="font-title-md text-title-md text-primary tracking-tight">Smart Mess</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Operations BD</span></div></div><div class="p-space-sm bg-surface-container-low rounded-lg"><div class="flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs min-w-0"><span class="material-symbols-outlined text-primary text-lg shrink-0">domain</span><span class="font-title-sm text-title-sm text-on-surface truncate">সততা মেস</span></div><span class="material-symbols-outlined text-on-surface-variant text-base cursor-pointer hover:text-on-surface">unfold_more</span></div><div class="mt-space-xs flex items-center justify-between text-on-surface-variant"><span class="font-body-sm text-body-sm truncate">Mirpur-10, Dhaka</span><span class="bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-space-xs py-0.5 rounded-full whitespace-nowrap">Oct 2024</span></div></div></div><nav class="flex-1 px-space-sm py-space-xs space-y-1" data-active-classes="bg-primary-container text-on-primary"><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="overview-dashboard" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-xl">dashboard</span><span class="font-title-sm text-title-sm">Overview Dashboard</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="meal-management" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-xl">restaurant</span><span class="font-title-sm text-title-sm">Meal Management</span></div><span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-space-xs py-0.5 rounded-full">ON/OFF</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="bazar-and-expenses" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-xl">shopping_cart</span><span class="font-title-sm text-title-sm">Bazar & Expenses</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="member-and-deposits" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-xl">group</span><span class="font-title-sm text-title-sm">Member & Deposits</span></div></a><a aria-current="page" class="flex items-center justify-between px-space-sm py-2 rounded-lg transition-all bg-primary-container text-on-primary" data-path="monthly-accounting-and-reports" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-xl">receipt_long</span><span class="font-title-sm text-title-sm">Monthly Accounting</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="member-portal" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-xl">badge</span><span class="font-title-sm text-title-sm">Member Portal</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="mess-settings-and-rules" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-xl">settings</span><span class="font-title-sm text-title-sm">Settings & Rules</span></div></a></nav></div><div class="p-space-sm space-y-space-xs"><div class="p-space-sm rounded-lg bg-surface-container-low"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant">Mess Plan</span><span class="font-label-sm text-label-sm text-primary font-semibold">14/20 Members</span></div><div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden"><div class="bg-primary h-full w-[70%] rounded-full"></div></div><p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant">Basic Mess Plan</p></div><div class="pt-space-xs space-y-0.5"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="help-and-support" href="#"><span class="material-symbols-outlined text-lg">help_center</span><span class="font-body-md text-body-md">Help & Support</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg text-error hover:bg-error-container hover:text-on-error-container transition-all" data-path="login" href="#"><span class="material-symbols-outlined text-lg">logout</span><span class="font-body-md text-body-md font-medium">Log out</span></a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md flex-1 max-w-md"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span><input class="w-full bg-surface-container-lowest rounded-lg pl-9 pr-4 py-2 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-1 focus:ring-primary shadow-[0_1px_8px_rgba(0,0,0,0.04)]" placeholder="Search member name, bazar item, date..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low px-space-sm py-1.5 rounded-lg"><span class="material-symbols-outlined text-base text-primary">calendar_today</span><span>আজ: ২৪ অক্টোবর ২০২৪</span></div><div class="hidden md:flex items-center gap-space-xs bg-primary-fixed text-on-primary-fixed px-space-sm py-1.5 rounded-full"><span class="material-symbols-outlined text-base">trending_up</span><span class="font-label-md text-label-md font-semibold">Current Meal Rate: ৳৪৮.৫০</span></div><button class="flex items-center gap-1.5 bg-primary text-on-primary hover:bg-primary-container px-space-sm py-2 rounded-lg font-title-sm text-title-sm transition-colors" type="button"><span class="material-symbols-outlined text-base">add</span><span class="hidden sm:inline">Record Bazar / Meal</span></button><div class="relative cursor-pointer"><div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-xl">notifications</span></div><span class="absolute -top-1 -right-1 bg-error text-on-error font-label-sm text-label-sm w-4 h-4 rounded-full flex items-center justify-center font-bold">3</span></div><div class="flex items-center gap-space-sm pl-space-xs cursor-pointer group"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrlqD6nWy7tZlG_c2zYtAGCEYRHIZ5UofMGa8odVbUT6y8OWsw4PoYLcFWMVDkoNSARw_qdCpurFGb9hbdAXQJ4v-F0KeyWIJ_hnjF09a-1A0zB5IOzKRwXMjqanu-ITTEeSbDIuz7GTxNCIE0_XwXwAzJ-1Ybf6C_U8t3vV_u0InIKn6n2anSGW0yX_6ADOjPykLhw0Cg8Kuj3xujgoNO4AGkovIKvr3aX2ODR18"/><div class="hidden 2xl:flex flex-col text-left"><span class="font-title-sm text-title-sm text-on-surface truncate">মোঃ তানভীর আহমেদ</span><span class="font-label-sm text-label-sm text-on-surface-variant">Manager</span></div><span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface text-base">expand_more</span></div></div></header><main class="w-full pt-16 min-h-screen bg-background p-space-lg"><div class="flex flex-col w-full space-y-space-lg">
+<!-- Header Banner Area with Period Indicator -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-sm">home_work</span> সততা মেস • মিরপুর-১০
+        </span>
+<span>/</span>
+<span>অডিট রেজিস্টার</span>
+<span>/</span>
+<span class="text-on-surface font-medium">মাসিক সমন্বয়</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">সদস্য তালিকা, জমা খাতা ও মাসিক অডিট</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        সদস্যদের মিল বণ্টন, ব্যক্তিগত জমা খাতা এবং সর্বমোট চলতি মাসের ব্যালেন্স সমন্বয় রেজিস্টার।
+      </p>
+</div>
+<!-- Period & Primary Controls -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-xl">calendar_month</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-none">চলতি হিসাব মাস</span>
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">অক্টোবর ২০২৪</span>
+</div>
+<span class="ml-2 inline-flex items-center gap-1 bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          হিসাব চলমান (Active)
+        </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="inline-flex items-center gap-1.5 bg-primary text-on-primary hover:bg-primary-container px-space-md py-2 rounded-lg font-title-sm text-title-sm shadow-sm transition-all" id="open-deposit-modal-btn" type="button">
+<span class="material-symbols-outlined text-lg">account_balance_wallet</span>
+<span>নতুন জমা গ্রহণ</span>
+</button>
+<button class="inline-flex items-center gap-1.5 bg-surface-container-low text-on-surface hover:bg-surface-container-high px-space-md py-2 rounded-lg font-title-sm text-title-sm transition-all" type="button">
+<span class="material-symbols-outlined text-lg">person_add</span>
+<span class="hidden sm:inline">নতুন সদস্য</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-surface-container-highest text-on-surface-variant hover:bg-surface-container-high px-3 py-2 rounded-lg font-title-sm text-title-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">lock_clock</span>
+<span class="hidden md:inline">মাস ক্লোজ</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Financial KPI Metrics (4 Cards Bento Layout) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Total Deposits -->
+<div class="relative overflow-hidden bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">সর্বমোট জমা (Total Deposits)</span>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-display-lg text-display-lg font-bold text-on-surface">৳৪৯,০০০</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-2xl">savings</span>
+</div>
+</div>
+<div class="mt-4 pt-2 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1 text-primary font-medium">
+<span class="material-symbols-outlined text-sm">groups</span> ১০ জন সদস্য
+        </span>
+<span class="text-on-surface-variant/80 font-label-sm text-label-sm">নির্ধারিত লক্ষ্য: ৳৫০,০০০</span>
+</div>
+</div>
+<!-- Total Expenses -->
+<div class="relative overflow-hidden bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">বর্তমান মোট খরচ (Expenses)</span>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-display-lg text-display-lg font-bold text-on-surface">৳৪১,৪০০</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl">receipt</span>
+</div>
+</div>
+<div class="mt-4 pt-2 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="truncate">মিল: ৳৩৩,৪০০ + ফিক্সড: ৳৮,০০০</span>
+<span class="text-tertiary font-label-sm text-label-sm font-semibold">৮৪.৫% ব্যয়িত</span>
+</div>
+</div>
+<!-- Current Fund Surplus -->
+<div class="relative overflow-hidden bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">মেস উদ্বৃত্ত তহবিল (Surplus)</span>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-display-lg text-display-lg font-bold text-primary">৳৭,৬০০</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-2xl">account_balance</span>
+</div>
+</div>
+<div class="mt-4 pt-2 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="text-on-secondary-fixed-variant font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> ক্যাশ ও বিকাশ ব্যালেন্স
+        </span>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">নিরাপদ সঞ্চয়</span>
+</div>
+</div>
+<!-- Total Due Balance -->
+<div class="relative overflow-hidden bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-error font-semibold">বাকি/বকেয়া সদস্যদের (Total Due)</span>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-display-lg text-display-lg font-bold text-error">৳৩,২০০</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined text-2xl">pending_actions</span>
+</div>
+</div>
+<div class="mt-4 pt-2 flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-error font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">warning</span> ২ জন সদস্যের বকেয়া
+        </span>
+<button class="text-error hover:underline font-label-sm text-label-sm font-semibold" type="button">তাগাদা পাঠান</button>
+</div>
+</div>
+</div>
+<!-- Interactive Segmented Navigation Tabs -->
+<div class="flex items-center gap-space-xs bg-surface-container-low p-1.5 rounded-xl shadow-sm">
+<button class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-space-md py-2.5 rounded-lg bg-surface-container-lowest text-primary font-title-sm text-title-sm shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span>সদস্য ও জমার খাতা</span>
+<span class="bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">১০ জন</span>
+</button>
+<button class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-title-sm text-title-sm transition-all" type="button">
+<span class="material-symbols-outlined text-lg">calendar_view_month</span>
+<span>মাসিক চূড়ান্ত মিল শিট ও হিসাব</span>
+</button>
+<button class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-title-sm text-title-sm transition-all" type="button">
+<span class="material-symbols-outlined text-lg">pie_chart</span>
+<span>ফিক্সড খরচ বণ্টন (ভাড়া, খালা, নেট)</span>
+</button>
+</div>
+<!-- Main Accounting Ledger Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Table Controls Toolbar -->
+<div class="p-space-md bg-surface-container-lowest flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full bg-surface-container-low text-on-surface rounded-lg pl-9 pr-4 py-2 font-body-sm text-body-sm placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" id="member-search-input" placeholder="সদস্যের নাম, রুম নম্বর বা ফোন খুঁজুন..." type="text"/>
+</div>
+<!-- Filter Controls -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="flex items-center gap-1 bg-surface-container-low px-space-sm py-1.5 rounded-lg text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-base">filter_list</span>
+<span>স্ট্যাটাস:</span>
+<select class="bg-transparent text-on-surface font-title-sm text-title-sm focus:outline-none cursor-pointer" id="status-filter">
+<option value="all">সকল সদস্য (All)</option>
+<option value="surplus">উদ্বৃত্ত পাবে (Surplus)</option>
+<option value="due">বকেয়া দিতে হবে (Due)</option>
+</select>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-space-sm py-1.5 rounded-lg text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-base">meeting_room</span>
+<span>ফ্লোর/রুম:</span>
+<select class="bg-transparent text-on-surface font-title-sm text-title-sm focus:outline-none cursor-pointer">
+<option value="all">সব রুম</option>
+<option value="1">১ম তলা (১০১, ১০২, ১০৩)</option>
+<option value="2">২য় তলা (২০১, ২০২, ২০৩, ২০৪)</option>
+</select>
+</div>
+<button class="inline-flex items-center gap-1 bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface px-space-sm py-2 rounded-lg font-label-md text-label-md transition-colors" title="মুদ্রণ করুন" type="button">
+<span class="material-symbols-outlined text-base">print</span>
+</button>
+</div>
+</div>
+<!-- Active Ledger Table Matrix -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md font-semibold">সদস্যের বিবরণ</th>
+<th class="py-3 px-space-sm font-semibold text-center">মোট মিল</th>
+<th class="py-3 px-space-sm font-semibold text-right">মিল খরচ (৳৪৫.২০)</th>
+<th class="py-3 px-space-sm font-semibold text-right">ফিক্সড খরচ</th>
+<th class="py-3 px-space-sm font-semibold text-right">প্রযোজ্য চার্জ</th>
+<th class="py-3 px-space-sm font-semibold text-right">পরিশোধিত জমা</th>
+<th class="py-3 px-space-md font-semibold text-right">চলতি ব্যালেন্স</th>
+<th class="py-3 px-space-md font-semibold text-center">অ্যাকশন ও রসিদ</th>
+</tr>
+</thead>
+<tbody class="text-on-surface" id="accounting-ledger-tbody">
+<!-- Row 1: Ilias Ahmed -->
+<tr class="hover:bg-surface-container-low/70 transition-colors" data-status="surplus">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed font-title-sm text-title-sm font-bold flex items-center justify-center shrink-0">
+                  ই
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate">মোঃ ইলিয়াস আহমেদ</span>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-1.5 py-0.2 rounded font-mono">রুম ২০১</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">01712-349811</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center font-title-sm text-title-sm font-semibold">
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-md font-mono">৫৮.০</span>
+</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳২,৬২১.৬০</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳৮০০.০০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-on-surface">৳৩,৪২১.৬০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-primary">৳৪,৫০০.০০</td>
+<td class="py-3 px-space-md text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-title-sm text-title-sm font-bold font-mono text-primary">+৳১,০৭৮.৪০</span>
+<span class="font-label-sm text-label-sm text-primary font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> ফেরত পাবে
+                </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 bg-surface-container-low hover:bg-surface-container-high text-on-surface px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" title="মানি রসিদ দেখুন" type="button">
+<span class="material-symbols-outlined text-sm text-primary">receipt_long</span>
+<span>রসিদ</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-primary text-on-primary hover:bg-primary-container px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>জমা</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Rakib Hasan (DUE) -->
+<tr class="bg-error-container/10 hover:bg-error-container/20 transition-colors" data-status="due">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-error-container text-on-error-container font-title-sm text-title-sm font-bold flex items-center justify-center shrink-0">
+                  রা
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate">মোঃ রাকিব হাসান</span>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-1.5 py-0.2 rounded font-mono">রুম ২০২</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">01823-998822</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center font-title-sm text-title-sm font-semibold">
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-md font-mono">৬৪.৫</span>
+</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳২,৯১৫.৪০</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳৮০০.০০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-on-surface">৳৩,৭১৫.৪০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-on-surface">৳৩,২০০.০০</td>
+<td class="py-3 px-space-md text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-title-sm text-title-sm font-bold font-mono text-error">-৳৫১৫.৪০</span>
+<span class="font-label-sm text-label-sm text-error font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">priority_high</span> বকেয়া পাবে মেস
+                </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 bg-error-container text-on-error-container hover:bg-error hover:text-on-error px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" title="এসএমএস বা রিমাইন্ডার পাঠান" type="button">
+<span class="material-symbols-outlined text-sm">sms</span>
+<span>তাগাদা</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-primary text-on-primary hover:bg-primary-container px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>জমা</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Tanvir Ahmed -->
+<tr class="hover:bg-surface-container-low/70 transition-colors" data-status="surplus">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed font-title-sm text-title-sm font-bold flex items-center justify-center shrink-0">
+                  তা
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate">তানভীর আহমেদ</span>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-1.5 py-0.2 rounded font-mono">রুম ২০৩</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">01911-554433</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center font-title-sm text-title-sm font-semibold">
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-md font-mono">৫১.০</span>
+</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳২,৩০৫.২০</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳৮০০.০০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-on-surface">৳৩,১০৫.২০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-primary">৳৪,০০০.০০</td>
+<td class="py-3 px-space-md text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-title-sm text-title-sm font-bold font-mono text-primary">+৳৮৯৪.৮০</span>
+<span class="font-label-sm text-label-sm text-primary font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> ফেরত পাবে
+                </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 bg-surface-container-low hover:bg-surface-container-high text-on-surface px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm text-primary">receipt_long</span>
+<span>রসিদ</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-primary text-on-primary hover:bg-primary-container px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>জমা</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Sakib Hossain (DUE) -->
+<tr class="bg-error-container/10 hover:bg-error-container/20 transition-colors" data-status="due">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-error-container text-on-error-container font-title-sm text-title-sm font-bold flex items-center justify-center shrink-0">
+                  সা
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate">সাকিব হোসেন</span>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-1.5 py-0.2 rounded font-mono">রুম ২০৪</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">01678-001234</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center font-title-sm text-title-sm font-semibold">
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-md font-mono">৪৭.৫</span>
+</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳২,১৪৭.০০</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳৮০০.০০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-on-surface">৳২,৯৪৭.০০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-on-surface">৳১,৫০০.০০</td>
+<td class="py-3 px-space-md text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-title-sm text-title-sm font-bold font-mono text-error">-৳১,৪৪৭.০০</span>
+<span class="font-label-sm text-label-sm text-error font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">priority_high</span> বকেয়া পাবে মেস
+                </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 bg-error-container text-on-error-container hover:bg-error hover:text-on-error px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" title="নোটিফিকেশন পাঠান" type="button">
+<span class="material-symbols-outlined text-sm">sms</span>
+<span>তাগাদা</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-primary text-on-primary hover:bg-primary-container px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>জমা</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Nusrat Jahan -->
+<tr class="hover:bg-surface-container-low/70 transition-colors" data-status="surplus">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-title-sm text-title-sm font-bold flex items-center justify-center shrink-0">
+                  নু
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate">নুসরাত জাহান</span>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-1.5 py-0.2 rounded font-mono">রুম ১০১</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">01552-887766</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center font-title-sm text-title-sm font-semibold">
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-md font-mono">৬৮.০</span>
+</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳৩,০৭৩.৬০</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳৮০০.০০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-on-surface">৳৩,৮৭৩.৬০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-primary">৳৪,৫০০.০০</td>
+<td class="py-3 px-space-md text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-title-sm text-title-sm font-bold font-mono text-primary">+৳৬২৬.৪০</span>
+<span class="font-label-sm text-label-sm text-primary font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> ফেরত পাবে
+                </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 bg-surface-container-low hover:bg-surface-container-high text-on-surface px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm text-primary">receipt_long</span>
+<span>রসিদ</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-primary text-on-primary hover:bg-primary-container px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>জমা</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Mahmudul Hasan -->
+<tr class="hover:bg-surface-container-low/70 transition-colors" data-status="surplus">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed font-title-sm text-title-sm font-bold flex items-center justify-center shrink-0">
+                  মা
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate">মাহমুদুল হাসান</span>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-1.5 py-0.2 rounded font-mono">রুম ১০২</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">01733-112288</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center font-title-sm text-title-sm font-semibold">
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-md font-mono">৬২.০</span>
+</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳২,৮০২.৪০</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳৮০০.০০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-on-surface">৳৩,৬০২.৪০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-primary">৳৪,০০০.০০</td>
+<td class="py-3 px-space-md text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-title-sm text-title-sm font-bold font-mono text-primary">+৳৩৯৭.৬০</span>
+<span class="font-label-sm text-label-sm text-primary font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> ফেরত পাবে
+                </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 bg-surface-container-low hover:bg-surface-container-high text-on-surface px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm text-primary">receipt_long</span>
+<span>রসিদ</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-primary text-on-primary hover:bg-primary-container px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>জমা</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7: Ariful Islam -->
+<tr class="hover:bg-surface-container-low/70 transition-colors" data-status="surplus">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed font-title-sm text-title-sm font-bold flex items-center justify-center shrink-0">
+                  আ
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate">আরিফুল ইসলাম</span>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-1.5 py-0.2 rounded font-mono">রুম ১০৩</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">01819-445566</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center font-title-sm text-title-sm font-semibold">
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-md font-mono">৪৩.৫</span>
+</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳১,৯৬৫.২০</td>
+<td class="py-3 px-space-sm text-right font-body-md text-body-md font-mono text-on-surface-variant">৳৮০০.০০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-on-surface">৳২,৭৬৫.২০</td>
+<td class="py-3 px-space-sm text-right font-title-sm text-title-sm font-semibold font-mono text-primary">৳৩,৫০০.০০</td>
+<td class="py-3 px-space-md text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-title-sm text-title-sm font-bold font-mono text-primary">+৳৭৩৪.৮০</span>
+<span class="font-label-sm text-label-sm text-primary font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> ফেরত পাবে
+                </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 bg-surface-container-low hover:bg-surface-container-high text-on-surface px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm text-primary">receipt_long</span>
+<span>রসিদ</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-primary text-on-primary hover:bg-primary-container px-2.5 py-1.5 rounded-lg font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>জমা</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+<!-- Table Total Aggregates Footer -->
+<tfoot>
+<tr class="bg-surface-container-low text-on-surface font-title-sm text-title-sm font-semibold">
+<td class="py-3.5 px-space-md">মোট হিসাব সমষ্টি (৭ জন দৃশ্যমান)</td>
+<td class="py-3.5 px-space-sm text-center font-mono">৩৯৪.৫ মিল</td>
+<td class="py-3.5 px-space-sm text-right font-mono">৳১৭,৮২৮.৪০</td>
+<td class="py-3.5 px-space-sm text-right font-mono">৳৫,৬০০.০০</td>
+<td class="py-3.5 px-space-sm text-right font-mono">৳২৩,৪২৮.৪০</td>
+<td class="py-3.5 px-space-sm text-right font-mono text-primary">৳২৫,২০০.০০</td>
+<td class="py-3.5 px-space-md text-right font-mono text-primary font-bold">+৳১,৭৭১.৬০</td>
+<td class="py-3.5 px-space-md text-center text-on-surface-variant font-label-sm text-label-sm">অডিট ব্যালেন্সড</td>
+</tr>
+</tfoot>
+</table>
+</div>
+<!-- Ledger Table Pagination & Summary Info -->
+<div class="p-space-md bg-surface-container-lowest flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span>প্রদর্শন করা হচ্ছে: ১-৭ (মোট ১০ জন সদস্য)</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-3 py-1 rounded bg-surface-container-low text-on-surface font-medium disabled:opacity-50" disabled="" type="button">আগের পাতা</button>
+<span class="px-3 py-1 rounded bg-primary text-on-primary font-medium">১</span>
+<button class="px-3 py-1 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface font-medium" type="button">২</button>
+<button class="px-3 py-1 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface font-medium" type="button">পরের পাতা</button>
+</div>
+</div>
+</div>
+<!-- Transparent Calculation Formula Banner -->
+<div class="relative overflow-hidden bg-primary-fixed/20 p-space-lg rounded-xl shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-primary font-title-sm text-title-sm font-semibold">
+<span class="material-symbols-outlined text-xl">calculate</span>
+<span>স্বচ্ছ মিল রেট ফর্মুলা (Current Formula Transparency)</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+          চলতি মাসের মোট মিল বাজার খরচ (<span class="font-semibold font-mono">৳৩৮,৪৫০.০০</span>) ÷ মোট হিসাবভুক্ত মিল সংখ্যা (<span class="font-semibold font-mono">৮৫০.৫</span>) = <span class="text-primary font-bold font-mono">প্রতি মিল রেট ৳৪৫.২০৮</span>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          * ফিক্সড খরচে অন্তর্ভুক্ত: বাড়িভাড়া (কমন স্পেস), খালা/বাবুর্চির বিল, ওয়াইফাই এবং ময়লার বিল (সদস্য অনুপাতে সমান ৮০০ টাকা ধার্য)।
+        </p>
+</div>
+<!-- Quick Export & Sharing Toolkit -->
+<div class="flex flex-wrap items-center gap-space-xs shrink-0">
+<button class="inline-flex items-center gap-1.5 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface px-space-md py-2.5 rounded-lg font-title-sm text-title-sm shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-error text-lg">picture_as_pdf</span>
+<span>PDF অডিট রিপোর্ট</span>
+</button>
+<button class="inline-flex items-center gap-1.5 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface px-space-md py-2.5 rounded-lg font-title-sm text-title-sm shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-primary text-lg">table_chart</span>
+<span>Excel শিট</span>
+</button>
+<button class="inline-flex items-center gap-1.5 bg-primary text-on-primary hover:bg-primary-container px-space-md py-2.5 rounded-lg font-title-sm text-title-sm shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-lg">chat</span>
+<span>হোয়াটসঅ্যাপ নোটিশ</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Interactive Quick Deposit Drawer/Modal (Client-Side Vanilla JS Controlled) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-surface/40 backdrop-blur-sm hidden" id="quick-deposit-modal">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<!-- Modal Header -->
+<div class="p-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">add_card</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">নতুন মেস জমা গ্রহণ</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">সদস্যের জমার পরিমাণ তাৎক্ষণিক খাতাভুক্ত করুন</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-high transition-colors" id="close-deposit-modal-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body Form -->
+<form class="p-space-lg space-y-space-md" id="deposit-entry-form">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">সদস্য নির্বাচন করুন *</label>
+<select class="w-full bg-surface-container-low text-on-surface rounded-lg px-3 py-2.5 font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-sm">
+<option value="1">মোঃ রাকিব হাসান (রুম ২০২ - বকেয়া ৳৫১৫.৪০)</option>
+<option value="2">সাকিব হোসেন (রুম ২০৪ - বকেয়া ৳১,৪৪৭.০০)</option>
+<option value="3">মোঃ ইলিয়াস আহমেদ (রুম ২০১)</option>
+<option value="4">তানভীর আহমেদ (রুম ২০৩)</option>
+<option value="5">নুসরাত জাহান (রুম ১০১)</option>
+<option value="6">মাহমুদুল হাসান (রুম ১০২)</option>
+<option value="7">আরিফুল ইসলাম (রুম ১০৩)</option>
+</select>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">জমার পরিমাণ (৳) *</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-title-sm text-title-sm text-on-surface-variant">৳</span>
+<input class="w-full bg-surface-container-low text-on-surface rounded-lg pl-8 pr-3 py-2 font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" placeholder="২,০০০" required="" type="number"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">পেমেন্ট মেথড</label>
+<select class="w-full bg-surface-container-low text-on-surface rounded-lg px-3 py-2 font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-sm">
+<option value="cash">নগদ ক্যাশ (Cash)</option>
+<option value="bkash">বিকাশ (bKash Personal)</option>
+<option value="nagad">নগদ (Nagad)</option>
+<option value="bank">ব্যাংক ট্রান্সফার</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">জমার তারিখ</label>
+<input class="w-full bg-surface-container-low text-on-surface rounded-lg px-3 py-2 font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" type="date" value="2024-10-24"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">ট্রানজেকশন আইডি / রেফারেন্স</label>
+<input class="w-full bg-surface-container-low text-on-surface rounded-lg px-3 py-2 font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" placeholder="ঐচ্ছিক (বিকাশ TrxID)" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">অতিরিক্ত নোট বা মন্তব্য</label>
+<input class="w-full bg-surface-container-low text-on-surface rounded-lg px-3 py-2 font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" placeholder="যেমন: অক্টোবর মাসের ১ম কিস্তি জমা" type="text"/>
+</div>
+<div class="pt-2 flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-title-sm text-title-sm transition-colors" id="cancel-deposit-modal-btn" type="button">
+            বাতিল
+          </button>
+<button class="px-space-md py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-sm text-title-sm shadow-sm transition-colors" type="submit">
+            জমা নিশ্চিত ও রসিদ তৈরি
+          </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Client-side Interactive Filter Script -->
+<script>
+    (function initAccountingScreen() {
+      const searchInput = document.getElementById('member-search-input');
+      const statusFilter = document.getElementById('status-filter');
+      const tableBody = document.getElementById('accounting-ledger-tbody');
+      const rows = tableBody ? Array.from(tableBody.querySelectorAll('tr')) : [];
+
+      function applyFilters() {
+        const query = (searchInput?.value || '').toLowerCase().trim();
+        const selectedStatus = statusFilter?.value || 'all';
+
+        rows.forEach(row => {
+          const rowText = row.textContent.toLowerCase();
+          const rowStatus = row.getAttribute('data-status');
+
+          const matchesQuery = !query || rowText.includes(query);
+          const matchesStatus = (selectedStatus === 'all') || (rowStatus === selectedStatus);
+
+          if (matchesQuery && matchesStatus) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      }
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+
+      // Modal Handling
+      const modal = document.getElementById('quick-deposit-modal');
+      const openBtn = document.getElementById('open-deposit-modal-btn');
+      const closeBtn = document.getElementById('close-deposit-modal-btn');
+      const cancelBtn = document.getElementById('cancel-deposit-modal-btn');
+      const form = document.getElementById('deposit-entry-form');
+
+      function toggleModal(show) {
+        if (!modal) return;
+        if (show) {
+          modal.classList.remove('hidden');
+        } else {
+          modal.classList.add('hidden');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', () => toggleModal(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleModal(false));
+      if (cancelBtn) cancelBtn.addEventListener('click', () => toggleModal(false));
+
+      // Close modal on click outside content
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) toggleModal(false);
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('সফলভাবে জমা খাতাভুক্ত করা হয়েছে এবং সদস্যের হোয়াটসঅ্যাপে রসিদ পাঠানো হয়েছে!');
+          toggleModal(false);
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

@@ -1,0 +1,562 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PlatformRole {
+  SUPER_ADMIN
+  USER
+}
+
+enum MessRole {
+  MESS_MANAGER
+  MEAL_MANAGER
+  MESS_MEMBER
+}
+
+enum MemberStatus {
+  PENDING
+  ACTIVE
+  INACTIVE
+  REJECTED
+}
+
+enum MessStatus {
+  ACTIVE
+  SUSPENDED
+  INACTIVE
+}
+
+enum PaymentMethod {
+  CASH
+  BKASH
+  NAGAD
+  ROCKET
+  BANK
+}
+
+enum ApprovalStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum TransactionType {
+  DEPOSIT
+  MEAL_EXPENSE
+  SHARED_EXPENSE
+  PAYMENT
+  REVERSAL
+  ADJUSTMENT
+}
+
+enum TransactionDirection {
+  CREDIT
+  DEBIT
+}
+
+enum StatementStatus {
+  OPEN
+  CLOSED
+  ADJUSTED
+}
+
+enum SubscriptionTier {
+  BASIC
+  STANDARD
+  PREMIUM
+}
+
+model User {
+  id              String       @id @default(cuid())
+  fullName        String
+  fullNameBn      String?
+  email           String       @unique
+  phone           String       @unique
+  passwordHash    String
+  platformRole    PlatformRole @default(USER)
+  avatarUrl       String?
+  isEmailVerified Boolean      @default(false)
+  isActive        Boolean      @default(true)
+  otpCode         String?
+  otpExpiresAt    DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  deletedAt       DateTime?
+
+  memberships          MessMember[]
+  refreshTokens        RefreshToken[]
+  notifications        Notification[]
+  auditLogs            AuditLog[]
+  createdMesses        Mess[]                 @relation("MessCreator")
+  mealCorrections      MealCorrection[]       @relation("CorrectionAuthor")
+  verifiedDeposits     Deposit[]              @relation("DepositVerifier")
+  verifiedPayments     Payment[]              @relation("PaymentVerifier")
+  financialTxns        FinancialTransaction[] @relation("TxnCreator")
+  closedStatements     MonthlyStatement[]     @relation("StatementCloser")
+  updatedInventory     InventoryItem[]        @relation("InventoryUpdater")
+
+  @@index([email])
+  @@index([phone])
+}
+
+model RefreshToken {
+  id                String    @id @default(cuid())
+  userId            String
+  tokenHash         String    @unique
+  expiresAt         DateTime
+  revokedAt         DateTime?
+  replacedByTokenId String?
+  userAgent         String?
+  ipAddress         String?
+  createdAt         DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Mess {
+  id               String           @id @default(cuid())
+  name             String
+  nameBn           String?
+  code             String           @unique
+  division         String           @default("Dhaka")
+  district         String           @default("Dhaka")
+  area             String?
+  address          String
+  messType         String           @default("STUDENT")
+  monthlyRentPerSeat Decimal?       @db.Decimal(12, 2)
+  status           MessStatus       @default(ACTIVE)
+  subscriptionTier SubscriptionTier @default(BASIC)
+  maxMembers       Int              @default(20)
+  createdById      String
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  deletedAt        DateTime?
+
+  createdBy         User                   @relation("MessCreator", fields: [createdById], references: [id])
+  rooms             Room[]
+  members           MessMember[]
+  invitations       Invitation[]
+  mealSetting       MealSetting?
+  meals             Meal[]
+  mealCorrections   MealCorrection[]
+  expenseCategories ExpenseCategory[]
+  marketExpenses    MarketExpense[]
+  deposits          Deposit[]
+  payments          Payment[]
+  transactions      FinancialTransaction[]
+  inventoryItems    InventoryItem[]
+  monthlyStatements MonthlyStatement[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+  subscriptions     MessSubscription[]
+  bazarSchedules    BazarSchedule[]
+
+  @@index([status])
+  @@index([division])
+}
+
+model Room {
+  id        String   @id @default(cuid())
+  messId    String
+  roomNo    String
+  floor     String?
+  capacity  Int      @default(4)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  mess  Mess   @relation(fields: [messId], references: [id], onDelete: Cascade)
+  seats Seat[]
+
+  @@unique([messId, roomNo])
+  @@index([messId])
+}
+
+model Seat {
+  id         String   @id @default(cuid())
+  roomId     String
+  seatNumber String
+  isOccupied Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  room   Room        @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  member MessMember?
+
+  @@unique([roomId, seatNumber])
+}
+
+model MessMember {
+  id          String       @id @default(cuid())
+  messId      String
+  userId      String
+  seatId      String?      @unique
+  role        MessRole     @default(MESS_MEMBER)
+  status      MemberStatus @default(PENDING)
+  joinedAt    DateTime?
+  leftAt      DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  mess              Mess                   @relation(fields: [messId], references: [id], onDelete: Cascade)
+  user              User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  seat              Seat?                  @relation(fields: [seatId], references: [id], onDelete: SetNull)
+  meals             Meal[]
+  marketExpenses    MarketExpense[]        @relation("ExpenseBuyer")
+  deposits          Deposit[]
+  payments          Payment[]
+  transactions      FinancialTransaction[]
+  statementSnapshots MemberMonthlySnapshot[]
+  bazarSchedules    BazarSchedule[]
+
+  @@unique([messId, userId])
+  @@index([messId, status])
+  @@index([userId])
+}
+
+model Invitation {
+  id        String   @id @default(cuid())
+  messId    String
+  code      String   @unique
+  expiresAt DateTime
+  maxUses   Int      @default(20)
+  usedCount Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  mess Mess @relation(fields: [messId], references: [id], onDelete: Cascade)
+
+  @@index([messId])
+  @@index([code])
+}
+
+model MealSetting {
+  id                String   @id @default(cuid())
+  messId            String   @unique
+  breakfastWeight   Decimal  @default(0.50) @db.Decimal(4, 2)
+  lunchWeight       Decimal  @default(1.00) @db.Decimal(4, 2)
+  dinnerWeight      Decimal  @default(1.00) @db.Decimal(4, 2)
+  breakfastDeadline String   @default("07:00")
+  lunchDeadline     String   @default("10:30")
+  dinnerDeadline    String   @default("17:00")
+  autoMealOn           Boolean  @default(true)
+  allowGuestMeals      Boolean  @default(true)
+  sharedExpenseMode    String   @default("EQUAL") // EQUAL | BY_MEALS
+  fixedMonthlyBudget   Decimal  @default(3000.00) @db.Decimal(12, 2)
+  nextDayCutoffTime    String   @default("22:00")
+  earlyMonthDays       Int      @default(10)
+  earlyMonthDepositPct Int      @default(20)
+  updatedAt            DateTime @updatedAt
+
+  mess Mess @relation(fields: [messId], references: [id], onDelete: Cascade)
+}
+
+model Meal {
+  id             String   @id @default(cuid())
+  messId         String
+  memberId       String
+  date           DateTime @db.Date
+  breakfast      Boolean  @default(false)
+  lunch          Boolean  @default(false)
+  dinner         Boolean  @default(false)
+  guestBreakfast Int      @default(0)
+  guestLunch     Int      @default(0)
+  guestDinner    Int      @default(0)
+  totalUnits     Decimal  @default(0.00) @db.Decimal(10, 2)
+  isLocked       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  mess        Mess             @relation(fields: [messId], references: [id], onDelete: Cascade)
+  member      MessMember       @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  corrections MealCorrection[]
+
+  @@unique([messId, memberId, date])
+  @@index([messId, date])
+  @@index([memberId, date])
+}
+
+model MealCorrection {
+  id             String   @id @default(cuid())
+  messId         String
+  mealId         String
+  correctedById  String
+  previousValues Json
+  newValues      Json
+  reason         String
+  createdAt      DateTime @default(now())
+
+  mess        Mess @relation(fields: [messId], references: [id], onDelete: Cascade)
+  meal        Meal @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  correctedBy User @relation("CorrectionAuthor", fields: [correctedById], references: [id])
+
+  @@index([messId, createdAt])
+  @@index([mealId])
+}
+
+model ExpenseCategory {
+  id            String   @id @default(cuid())
+  messId        String?
+  name          String
+  nameBn        String?
+  isFoodExpense Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  mess           Mess?           @relation(fields: [messId], references: [id], onDelete: Cascade)
+  marketExpenses MarketExpense[]
+
+  @@index([messId])
+}
+
+model MarketExpense {
+  id            String   @id @default(cuid())
+  messId        String
+  buyerId       String
+  categoryId    String
+  title         String
+  totalAmount   Decimal  @db.Decimal(12, 2)
+  expenseDate   DateTime @db.Date
+  billingMonth  String   // YYYY-MM
+  isFoodExpense Boolean  @default(true)
+  receiptUrl    String?
+  notes         String?
+  isReversed    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  mess     Mess            @relation(fields: [messId], references: [id], onDelete: Cascade)
+  buyer    MessMember      @relation("ExpenseBuyer", fields: [buyerId], references: [id])
+  category ExpenseCategory @relation(fields: [categoryId], references: [id])
+  items    MarketItem[]
+
+  @@index([messId, billingMonth])
+  @@index([messId, expenseDate])
+}
+
+model MarketItem {
+  id              String  @id @default(cuid())
+  marketExpenseId String
+  itemName        String
+  quantity        Decimal @db.Decimal(10, 3)
+  unit            String  @default("kg")
+  unitPrice       Decimal @db.Decimal(12, 2)
+  totalPrice      Decimal @db.Decimal(12, 2)
+
+  marketExpense MarketExpense @relation(fields: [marketExpenseId], references: [id], onDelete: Cascade)
+
+  @@index([marketExpenseId])
+}
+
+model Deposit {
+  id             String         @id @default(cuid())
+  messId         String
+  memberId       String
+  amount         Decimal        @db.Decimal(12, 2)
+  depositDate    DateTime       @db.Date
+  billingMonth   String         // YYYY-MM
+  paymentMethod  PaymentMethod  @default(CASH)
+  transactionRef String?
+  status         ApprovalStatus @default(PENDING)
+  verifiedById   String?
+  verifiedAt     DateTime?
+  notes          String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  mess       Mess       @relation(fields: [messId], references: [id], onDelete: Cascade)
+  member     MessMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  verifiedBy User?      @relation("DepositVerifier", fields: [verifiedById], references: [id])
+
+  @@index([messId, billingMonth])
+  @@index([memberId, billingMonth])
+}
+
+model Payment {
+  id             String         @id @default(cuid())
+  messId         String
+  memberId       String
+  amount         Decimal        @db.Decimal(12, 2)
+  paymentDate    DateTime       @db.Date
+  billingMonth   String
+  paymentMethod  PaymentMethod  @default(BKASH)
+  transactionRef String?
+  purpose        String         @default("DUE_SETTLEMENT")
+  status         ApprovalStatus @default(PENDING)
+  verifiedById   String?
+  verifiedAt     DateTime?
+  notes          String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  mess       Mess       @relation(fields: [messId], references: [id], onDelete: Cascade)
+  member     MessMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  verifiedBy User?      @relation("PaymentVerifier", fields: [verifiedById], references: [id])
+
+  @@index([messId, billingMonth])
+}
+
+model FinancialTransaction {
+  id            String               @id @default(cuid())
+  messId        String
+  memberId      String?
+  type          TransactionType
+  direction     TransactionDirection
+  amount        Decimal              @db.Decimal(12, 2)
+  billingMonth  String               // YYYY-MM
+  referenceType String               // DEPOSIT | MARKET_EXPENSE | PAYMENT | STATEMENT_ADJUSTMENT
+  referenceId   String
+  description   String
+  reversalOfId  String?
+  createdById   String
+  createdAt     DateTime             @default(now())
+
+  mess       Mess        @relation(fields: [messId], references: [id], onDelete: Cascade)
+  member     MessMember? @relation(fields: [memberId], references: [id], onDelete: SetNull)
+  createdBy  User        @relation("TxnCreator", fields: [createdById], references: [id])
+
+  @@index([messId, billingMonth])
+  @@index([memberId, billingMonth])
+  @@index([referenceType, referenceId])
+}
+
+model InventoryItem {
+  id              String   @id @default(cuid())
+  messId          String
+  name            String
+  category        String   @default("Grocery")
+  quantity        Decimal  @db.Decimal(10, 3)
+  unit            String   @default("kg")
+  minThreshold    Decimal  @default(1.000) @db.Decimal(10, 3)
+  lastUpdatedById String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  mess          Mess @relation(fields: [messId], references: [id], onDelete: Cascade)
+  lastUpdatedBy User @relation("InventoryUpdater", fields: [lastUpdatedById], references: [id])
+
+  @@index([messId])
+}
+
+model BazarSchedule {
+  id                String   @id @default(cuid())
+  messId            String
+  memberId          String
+  scheduledDate     DateTime @db.Date
+  status            String   @default("SCHEDULED") // SCHEDULED | COMPLETED | CANCELLED
+  notes             String?
+  plannedItems      Json?
+  notifiedDayBefore Boolean  @default(false)
+  notifiedSameDay   Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  mess   Mess       @relation(fields: [messId], references: [id], onDelete: Cascade)
+  member MessMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([messId, memberId, scheduledDate])
+  @@index([messId, scheduledDate])
+}
+
+model MonthlyStatement {
+  id                 String          @id @default(cuid())
+  messId             String
+  billingMonth       String          // YYYY-MM
+  status             StatementStatus @default(OPEN)
+  totalFoodExpense   Decimal         @default(0.00) @db.Decimal(12, 2)
+  totalSharedExpense Decimal         @default(0.00) @db.Decimal(12, 2)
+  totalMeals         Decimal         @default(0.00) @db.Decimal(10, 2)
+  mealRate           Decimal         @default(0.0000) @db.Decimal(12, 4)
+  totalDeposits      Decimal         @default(0.00) @db.Decimal(12, 2)
+  closedById         String?
+  closedAt           DateTime?
+  notes              String?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  mess            Mess                    @relation(fields: [messId], references: [id], onDelete: Cascade)
+  closedBy        User?                   @relation("StatementCloser", fields: [closedById], references: [id])
+  memberSnapshots MemberMonthlySnapshot[]
+
+  @@unique([messId, billingMonth])
+  @@index([messId, status])
+}
+
+model MemberMonthlySnapshot {
+  id                 String   @id @default(cuid())
+  statementId        String
+  messId             String
+  memberId           String
+  totalMeals         Decimal  @db.Decimal(10, 2)
+  mealCost           Decimal  @db.Decimal(12, 2)
+  sharedExpenseShare Decimal  @db.Decimal(12, 2)
+  totalDeposits      Decimal  @db.Decimal(12, 2)
+  otherCredits       Decimal  @default(0.00) @db.Decimal(12, 2)
+  otherCharges       Decimal  @default(0.00) @db.Decimal(12, 2)
+  closingBalance     Decimal  @db.Decimal(12, 2)
+  createdAt          DateTime @default(now())
+
+  statement MonthlyStatement @relation(fields: [statementId], references: [id], onDelete: Cascade)
+  member    MessMember       @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([statementId, memberId])
+  @@index([messId, memberId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  messId    String?
+  title     String
+  message   String
+  type      String   @default("INFO")
+  isRead    Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mess Mess? @relation(fields: [messId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  messId     String?
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  mess Mess? @relation(fields: [messId], references: [id], onDelete: Cascade)
+
+  @@index([messId, createdAt])
+  @@index([entityType, entityId])
+}
+
+model MessSubscription {
+  id             String           @id @default(cuid())
+  messId         String
+  tier           SubscriptionTier
+  amountBdt      Decimal          @db.Decimal(12, 2)
+  billingCycle   String           @default("MONTHLY")
+  status         String           @default("ACTIVE")
+  startsAt       DateTime
+  endsAt         DateTime
+  paymentMethod  PaymentMethod    @default(BKASH)
+  transactionRef String?
+  createdAt      DateTime         @default(now())
+
+  mess Mess @relation(fields: [messId], references: [id], onDelete: Cascade)
+
+  @@index([messId, status])
+}

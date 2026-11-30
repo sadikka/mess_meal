@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+
+<html lang="bn"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed":"#002115","primary-fixed-dim":"#7bd8b1","outline":"#6e7a73","tertiary":"#005683","on-secondary-fixed":"#00201d","error":"#ba1a1a","secondary":"#006a61","on-secondary-container":"#006f66","secondary-container":"#86f2e4","surface-container-high":"#e2e7ff","surface-bright":"#faf8ff","secondary-fixed-dim":"#6bd8cb","on-tertiary":"#ffffff","inverse-primary":"#7bd8b1","surface-tint":"#006c4e","on-background":"#131b2e","on-primary-fixed-variant":"#00513a","on-secondary-fixed-variant":"#005049","primary":"#005d42","on-secondary":"#ffffff","primary-container":"#047857","surface":"#faf8ff","on-surface":"#131b2e","surface-container-lowest":"#ffffff","on-error":"#ffffff","on-tertiary-container":"#dbecff","tertiary-fixed-dim":"#93ccff","error-container":"#ffdad6","secondary-fixed":"#89f5e7","tertiary-fixed":"#cce5ff","surface-container-low":"#f2f3ff","tertiary-container":"#006fa8","inverse-surface":"#283044","surface-variant":"#dae2fd","inverse-on-surface":"#eef0ff","outline-variant":"#bdc9c1","surface-container":"#eaedff","background":"#faf8ff","primary-fixed":"#97f5cc","surface-dim":"#d2d9f4","on-primary-container":"#9ffdd3","on-tertiary-fixed":"#001d31","surface-container-highest":"#dae2fd","on-tertiary-fixed-variant":"#004b73","on-error-container":"#93000a","on-surface-variant":"#3e4943","on-primary":"#ffffff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2.5rem",gutter:"1.5rem",margin:"2rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-lg":"1.5rem","margin-mobile":"1rem","space-xs":"0.25rem","space-md":"1rem"},fontFamily:{"label-md":["Inter"],"display-lg":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"body-md":["Inter"],"label-sm":["Inter"],"title-sm":["Inter"],"headline-lg-mobile":["Inter"],"body-sm":["Inter"],"body-lg":["Inter"],"title-md":["Inter"],"headline-sm":["Inter"]},fontSize:{"label-md":["13px",{lineHeight:"18px",fontWeight:"500"}],"display-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg":["30px",{lineHeight:"38px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"22px",fontWeight:"400"}],"label-sm":["11px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"title-sm":["14px",{lineHeight:"20px",fontWeight:"600"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"26px",fontWeight:"400"}],"title-md":["16px",{lineHeight:"24px",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-gutter flex items-center gap-space-sm bg-surface-container-lowest"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-headline-sm font-bold shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]"><span class="material-symbols-outlined text-[20px]">apartment</span></div><div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface tracking-tight font-semibold">Smart Mess</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">সুপার অ্যাডমিন পোর্টাল</span></div></div><div class="px-space-md py-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">কোর মডিউলসমূহ</div></div><nav class="flex flex-col gap-space-xs px-space-md" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]" data-path="platform-overview" href="#"><span class="material-symbols-outlined text-[20px]">query_stats</span><span class="truncate">Platform Overview (ওভারভিউ)</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="all-messes-directory" href="#"><span class="material-symbols-outlined text-[20px]">domain</span><span class="truncate">All Messes Directory (মেস তালিকা)</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="subscriptions-and-billing" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="truncate">Subscriptions &amp; Billing (রেভিনিউ)</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="user-and-manager-directory" href="#"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="truncate">User &amp; Manager Directory</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="system-health-and-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="truncate">System Health &amp; Settings</span></a></nav></div><div class="p-space-md bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center justify-between p-space-sm bg-surface-container-lowest rounded-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[18px]">verified_user</span><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface font-semibold">Root Access</span><span class="font-body-sm text-body-sm text-on-surface-variant">ঢাকা সেন্ট্রাল হাব</span></div></div><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-semibold">Root</span></div><div class="flex items-center justify-between px-space-sm pt-space-xs"><span class="font-label-sm text-label-sm text-outline">Platform v2.4.0</span><a class="flex items-center gap-space-xs font-label-md text-label-md text-error hover:text-on-surface transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[16px]">logout</span><span>লগআউট</span></a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter"><div class="flex items-center flex-1 max-w-lg"><div class="relative w-full flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[20px]">search</span><input class="w-full h-10 pl-10 pr-space-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="মেসের নাম, কোড, ম্যানেজার বা ফোন নম্বর খুঁজুন..." type="text"/></div></div><div class="hidden xl:flex items-center px-space-md py-1.5 rounded-full bg-surface-container-low shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]"><span class="w-2 h-2 rounded-full bg-primary mr-2 animate-pulse"></span><span class="font-label-md text-label-md text-on-surface-variant">সার্ভার স্ট্যাটাস: <strong class="text-primary font-semibold">৯৯.৯৮% সচল</strong> | সক্রিয় মেস: <strong class="text-on-surface font-semibold">১,৪৫০টি</strong></span></div><div class="flex items-center gap-space-md"><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-md text-label-md font-semibold transition-all shadow-[0_1px_3px_0_rgba(15,23,42,0.05)]" type="button"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="hidden sm:inline">জরুরি নোটিশ / ব্রডকাস্ট</span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden md:flex"><span class="font-title-sm text-title-sm text-on-surface leading-tight font-semibold">তানভীর রহমান</span><span class="font-label-sm text-label-sm text-primary font-medium">সুপার অ্যাডমিন</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="p-gutter flex flex-col gap-space-lg max-w-[1440px] mx-auto w-full">
+<!-- Header, Breadcrumb & Action Controls -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>প্ল্যাটফর্ম অ্যাডমিন</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">ওভারভিউ অ্যানালিটিক্স</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          স্মার্ট মেস কেন্দ্রীয় প্ল্যাটফর্ম ওভারভিউ
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          সমগ্র বাংলাদেশের সক্রিয় মেস, সদস্য, লেনদেন ও লাইভ সিস্টেম মেট্রিক্স রিয়েলটাইম মনিটরিং
+        </p>
+</div>
+<!-- Action Buttons & Dropdowns -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Date Filter Dropdown -->
+<div class="relative">
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-low transition-colors font-label-md text-label-md text-on-surface" id="dateFilterBtn" type="button">
+<span class="material-symbols-outlined text-primary text-[18px]">calendar_month</span>
+<span id="selectedDateLabel">চলতি মাস: অক্টোবর ২০২৪</span>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-1 w-52 bg-surface-container-lowest rounded-lg shadow-md z-30 py-1" id="dateMenu">
+<button class="w-full text-left px-space-md py-2 font-body-sm text-body-sm hover:bg-surface-container text-on-surface date-opt" data-label="আজ (লাইভ ডেটা)" type="button">আজ (লাইভ ডেটা)</button>
+<button class="w-full text-left px-space-md py-2 font-body-sm text-body-sm hover:bg-surface-container text-on-surface date-opt" data-label="গত ৭ দিন" type="button">গত ৭ দিন</button>
+<button class="w-full text-left px-space-md py-2 font-body-sm text-body-sm hover:bg-surface-container text-on-surface date-opt font-semibold text-primary" data-label="চলতি মাস: অক্টোবর ২০২৪" type="button">চলতি মাস: অক্টোবর ২০২৪</button>
+<button class="w-full text-left px-space-md py-2 font-body-sm text-body-sm hover:bg-surface-container text-on-surface date-opt" data-label="আগের মাস: সেপ্টেম্বর ২০২৪" type="button">আগের মাস: সেপ্টেম্বর ২০২৪</button>
+</div>
+</div>
+<!-- Division Filter Dropdown -->
+<div class="relative">
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-low transition-colors font-label-md text-label-md text-on-surface" id="divFilterBtn" type="button">
+<span class="material-symbols-outlined text-secondary text-[18px]">location_on</span>
+<span id="selectedDivLabel">সকল বিভাগ (সারাদেশ)</span>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-1 w-48 bg-surface-container-lowest rounded-lg shadow-md z-30 py-1" id="divMenu">
+<button class="w-full text-left px-space-md py-2 font-body-sm text-body-sm hover:bg-surface-container text-on-surface div-opt font-semibold text-primary" data-label="সকল বিভাগ (সারাদেশ)" type="button">সকল বিভাগ (সারাদেশ)</button>
+<button class="w-full text-left px-space-md py-2 font-body-sm text-body-sm hover:bg-surface-container text-on-surface div-opt" data-label="ঢাকা বিভাগ (Dhaka)" type="button">ঢাকা বিভাগ (Dhaka)</button>
+<button class="w-full text-left px-space-md py-2 font-body-sm text-body-sm hover:bg-surface-container text-on-surface div-opt" data-label="চট্টগ্রাম বিভাগ (Chattogram)" type="button">চট্টগ্রাম বিভাগ (Chattogram)</button>
+<button class="w-full text-left px-space-md py-2 font-body-sm text-body-sm hover:bg-surface-container text-on-surface div-opt" data-label="রাজশাহী বিভাগ (Rajshahi)" type="button">রাজশাহী বিভাগ (Rajshahi)</button>
+<button class="w-full text-left px-space-md py-2 font-body-sm text-body-sm hover:bg-surface-container text-on-surface div-opt" data-label="সিলেট বিভাগ (Sylhet)" type="button">সিলেট বিভাগ (Sylhet)</button>
+</div>
+</div>
+<!-- Export Button -->
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-all font-label-md text-label-md font-semibold shadow-sm" id="exportReportBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">cloud_download</span>
+<span>পিডিএফ / এক্সেল রিপোর্ট</span>
+</button>
+</div>
+</div>
+<!-- 4 High-Density Operational KPI Stat Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1: Total Messes -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary/5 rounded-full blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">মোট নিবন্ধিত মেস</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-display-lg text-display-lg text-on-surface font-bold">১,৪৮২</span>
+<span class="font-label-md text-label-md text-on-surface-variant">টি</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[22px]">apartment</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+১২% নতুন</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            সক্রিয়: <strong class="text-on-surface">১,৪২০</strong> | নতুন: <strong class="text-primary">৬২</strong>
+</span>
+</div>
+</div>
+<!-- Card 2: Active Members -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-secondary/5 rounded-full blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">মোট সক্রিয় মেস সদস্য</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-display-lg text-display-lg text-on-surface font-bold">৩২,৪৫০</span>
+<span class="font-label-md text-label-md text-on-surface-variant">জন</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">groups</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>+৮.৫% বৃদ্ধি</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            গড় সদস্য/মেস: <strong class="text-on-surface">২২ জন</strong>
+</span>
+</div>
+</div>
+<!-- Card 3: MRR / Subscriptions -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-tertiary/5 rounded-full blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">মাসিক রিকারিং রেভিনিউ (MRR)</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-display-lg text-display-lg text-on-surface font-bold">৳১৪,৮২,৫০০</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">currency_lira</span>
+<span>+১৫.২% রাজস্ব</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            প্রিমিয়াম প্ল্যান: <strong class="text-tertiary">৬৮% মেস</strong>
+</span>
+</div>
+</div>
+<!-- Card 4: Daily Meals Logged -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary-container/5 rounded-full blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">আজ সক্রিয় মিল ট্র্যাকিং</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-display-lg text-display-lg text-on-surface font-bold">৮৪,২০০+</span>
+<span class="font-label-md text-label-md text-on-surface-variant">মিল</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">restaurant</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+<span>লাইভ সিঙ্ক ৯৯.৯%</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            দৈনিক বাজার: <strong class="text-on-surface">৳৩৮.৪ লাখ</strong>
+</span>
+</div>
+</div>
+</div>
+<!-- Main Asymmetric Workspace Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg items-start">
+<!-- Left 2-Column: Growth Trend Analytics, Regional Heat & Approval Pipeline -->
+<div class="lg:col-span-2 flex flex-col gap-space-lg">
+<!-- Section 1: Growth & Revenue Dual Chart Container -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">প্ল্যাটফর্ম মেস প্রবৃদ্ধি ও সাবস্ক্রিপশন রাজস্ব চার্ট</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">বিগত ৬ মাসের সক্রিয় মেস ও প্রদেয় সাবস্ক্রিপশন আয়ের তুলনামূলক পর্যালোচনা</span>
+</div>
+<!-- Legend Indicators -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">নিবন্ধিত মেস সংখ্যা</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-1 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">সাবস্ক্রিপশন রাজস্ব (হাজার ৳)</span>
+</div>
+</div>
+</div>
+<!-- Inline Scalable SVG Multi-Series Bar & Line Chart -->
+<div class="relative w-full overflow-hidden pt-space-xs">
+<svg class="w-full h-64 text-outline-variant" fill="none" viewbox="0 0 680 240" xmlns="http://www.w3.org/2000/svg">
+<!-- Horizontal Grid Lines -->
+<line stroke="currentColor" stroke-dasharray="3 3" stroke-opacity="0.3" x1="40" x2="660" y1="30" y2="30"></line>
+<line stroke="currentColor" stroke-dasharray="3 3" stroke-opacity="0.3" x1="40" x2="660" y1="80" y2="80"></line>
+<line stroke="currentColor" stroke-dasharray="3 3" stroke-opacity="0.3" x1="40" x2="660" y1="130" y2="130"></line>
+<line stroke="currentColor" stroke-dasharray="3 3" stroke-opacity="0.3" x1="40" x2="660" y1="180" y2="180"></line>
+<!-- Y-Axis Labels -->
+<text fill="#6e7a73" font-family="Inter" font-size="10" text-anchor="end" x="32" y="34">৳১৫ লাখ</text>
+<text fill="#6e7a73" font-family="Inter" font-size="10" text-anchor="end" x="32" y="84">৳১০ লাখ</text>
+<text fill="#6e7a73" font-family="Inter" font-size="10" text-anchor="end" x="32" y="134">৳৫ লাখ</text>
+<text fill="#6e7a73" font-family="Inter" font-size="10" text-anchor="end" x="32" y="184">০</text>
+<!-- Month 1: মে ২০২৪ (Bar: 920 messes, Line: ৳8.2L) -->
+<rect fill="#047857" height="70" opacity="0.85" rx="4" width="36" x="75" y="110"></rect>
+<text fill="#131b2e" font-family="Inter" font-size="10" font-weight="600" text-anchor="middle" x="93" y="102">৯২০</text>
+<!-- Month 2: জুন ২০২৪ (Bar: 1040 messes, Line: ৳9.6L) -->
+<rect fill="#047857" height="82" opacity="0.85" rx="4" width="36" x="175" y="98"></rect>
+<text fill="#131b2e" font-family="Inter" font-size="10" font-weight="600" text-anchor="middle" x="193" y="90">১,০৪০</text>
+<!-- Month 3: জুলাই ২০২৪ (Bar: 1150 messes, Line: ৳10.8L) -->
+<rect fill="#047857" height="95" opacity="0.85" rx="4" width="36" x="275" y="85"></rect>
+<text fill="#131b2e" font-family="Inter" font-size="10" font-weight="600" text-anchor="middle" x="293" y="77">১,১৫০</text>
+<!-- Month 4: আগস্ট ২০২৪ (Bar: 1260 messes, Line: ৳11.9L) -->
+<rect fill="#047857" height="108" opacity="0.85" rx="4" width="36" x="375" y="72"></rect>
+<text fill="#131b2e" font-family="Inter" font-size="10" font-weight="600" text-anchor="middle" x="393" y="64">১,২৬০</text>
+<!-- Month 5: সেপ্টেম্বর ২০২৪ (Bar: 1370 messes, Line: ৳13.2L) -->
+<rect fill="#047857" height="122" opacity="0.85" rx="4" width="36" x="475" y="58"></rect>
+<text fill="#131b2e" font-family="Inter" font-size="10" font-weight="600" text-anchor="middle" x="493" y="50">১,৩৭০</text>
+<!-- Month 6: অক্টোবর ২০২৪ (Bar: 1482 messes, Line: ৳14.8L) -->
+<rect fill="#047857" height="136" opacity="0.95" rx="4" width="36" x="575" y="44"></rect>
+<text fill="#047857" font-family="Inter" font-size="10" font-weight="700" text-anchor="middle" x="593" y="36">১,৪৮২</text>
+<!-- Trend Line for Subscription Revenue Curve -->
+<path d="M 93 118 Q 140 106 193 102 T 293 88 T 393 72 T 493 54 T 593 38" fill="none" stroke="#006a61" stroke-linecap="round" stroke-width="3.5"></path>
+<!-- Spark Dots on Curve -->
+<circle cx="93" cy="118" fill="#faf8ff" r="4.5" stroke="#006a61" stroke-width="2.5"></circle>
+<circle cx="193" cy="102" fill="#faf8ff" r="4.5" stroke="#006a61" stroke-width="2.5"></circle>
+<circle cx="293" cy="88" fill="#faf8ff" r="4.5" stroke="#006a61" stroke-width="2.5"></circle>
+<circle cx="393" cy="72" fill="#faf8ff" r="4.5" stroke="#006a61" stroke-width="2.5"></circle>
+<circle cx="493" cy="54" fill="#faf8ff" r="4.5" stroke="#006a61" stroke-width="2.5"></circle>
+<circle cx="593" cy="38" fill="#006a61" r="5" stroke="#ffffff" stroke-width="2"></circle>
+<!-- Value Bubble on Active Month -->
+<g transform="translate(565, 8)">
+<rect fill="#00201d" height="20" rx="4" width="64"></rect>
+<text fill="#86f2e4" font-family="Inter" font-size="9.5" font-weight="600" text-anchor="middle" x="32" y="14">৳১৪.৮২ লাখ</text>
+</g>
+<!-- X-Axis Labels -->
+<text fill="#3e4943" font-family="Inter" font-size="11" text-anchor="middle" x="93" y="202">মে '২৪</text>
+<text fill="#3e4943" font-family="Inter" font-size="11" text-anchor="middle" x="193" y="202">জুন '২৪</text>
+<text fill="#3e4943" font-family="Inter" font-size="11" text-anchor="middle" x="293" y="202">জুলাই '২৪</text>
+<text fill="#3e4943" font-family="Inter" font-size="11" text-anchor="middle" x="393" y="202">আগস্ট '২৪</text>
+<text fill="#3e4943" font-family="Inter" font-size="11" text-anchor="middle" x="493" y="202">সেপ্টে '২৪</text>
+<text fill="#005d42" font-family="Inter" font-size="11" font-weight="700" text-anchor="middle" x="593" y="202">অক্টো '২৪</text>
+</svg>
+</div>
+<div class="grid grid-cols-3 gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">গড় মাসিক মেস বৃদ্ধি</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">+১১২ টি / মাস</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">নবায়ন হার (Renewal Rate)</span>
+<span class="font-title-md text-title-md text-primary font-semibold">৯৭.৪% সক্রিয়</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">ARPU (গড় মেস আয়)</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">৳ ১,০৪৪ / মাস</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Regional Mess Distribution (Bangladeshi Hubs) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">বিভাগ ও অঞ্চল ভিত্তিক মেস ঘনত্ব</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">কোন কোন শিক্ষা ও বাণিজ্যিক এলাকায় প্ল্যাটফর্মের সর্বোচ্চ ব্যবহার</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-1 rounded-full bg-surface-container-high text-on-surface font-semibold">
+              ৮টি প্রশাসনিক বিভাগ
+            </span>
+</div>
+<!-- Regional Rows with High-Contrast Trackers -->
+<div class="flex flex-col gap-space-md">
+<!-- Dhaka Region -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-semibold text-on-surface">১. ঢাকা বিভাগ (মেগাসিটি হাব)</span>
+<span class="font-body-sm text-body-sm text-outline">(মিরপুর, উত্তরা, আজিমপুর, ধানমন্ডি, ফার্মগেট)</span>
+</div>
+<div class="flex items-center gap-space-sm font-semibold">
+<span class="text-on-surface">৭৭০টি মেস</span>
+<span class="text-primary font-bold">৫২.০%</span>
+</div>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 52%"></div>
+</div>
+</div>
+<!-- Chattogram Region -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-semibold text-on-surface">২. চট্টগ্রাম বিভাগ (বন্দর ও ক্যাম্পাস হাব)</span>
+<span class="font-body-sm text-body-sm text-outline">(হালিশহর, চকবাজার, জিইসি মোড়, আগ্রাবাদ)</span>
+</div>
+<div class="flex items-center gap-space-sm font-semibold">
+<span class="text-on-surface">২৬৭টি মেস</span>
+<span class="text-secondary font-bold">১৮.০%</span>
+</div>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-secondary" style="width: 18%"></div>
+</div>
+</div>
+<!-- Rajshahi Region -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-semibold text-on-surface">৩. রাজশাহী বিভাগ (শিক্ষা নগরী হাব)</span>
+<span class="font-body-sm text-body-sm text-outline">(কাজলা, তালাইমারী, বিনোদপুর, স্টেশন রোড)</span>
+</div>
+<div class="flex items-center gap-space-sm font-semibold">
+<span class="text-on-surface">২২২টি মেস</span>
+<span class="text-tertiary font-bold">১৫.০%</span>
+</div>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-tertiary" style="width: 15%"></div>
+</div>
+</div>
+<!-- Sylhet, Khulna & Others -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-semibold text-on-surface">৪. সিলেট, খুলনা, বরিশাল ও অন্যান্য বিভাগ</span>
+<span class="font-body-sm text-body-sm text-outline">(টিলাগড়, বয়রা, দৌলতপুর, নথুল্লাবাদ)</span>
+</div>
+<div class="flex items-center gap-space-sm font-semibold">
+<span class="text-on-surface">২২৩টি মেস</span>
+<span class="text-outline font-bold">১৫.০%</span>
+</div>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-outline" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Recent Mess Onboarding & Approvals Table -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">সাম্প্রতিক মেস অনবোর্ডিং রিকুয়েস্ট</h2>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">৪টি পেন্ডিং</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">সুপার অ্যাডমিন ভেরিফিকেশন ও ডিজিটাল চুক্তি যাচাইকরণ</span>
+</div>
+<a class="text-primary hover:text-on-primary-fixed-variant font-label-md text-label-md font-semibold flex items-center gap-0.5 transition-colors" data-path="all-messes-directory" href="#">
+<span>সব আবেদন দেখুন</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto rounded-lg bg-surface-container-low">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md">মেসের নাম ও কোড</th>
+<th class="py-3 px-space-md">ম্যানেজার ও ফোন</th>
+<th class="py-3 px-space-md">ঠিকানা / জোন</th>
+<th class="py-3 px-space-md text-center">ধারণক্ষমতা</th>
+<th class="py-3 px-space-md">প্ল্যান</th>
+<th class="py-3 px-space-md text-right">কার্যক্রম</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">বুয়েট ড্রিমার্স মেস</span>
+<span class="font-label-sm text-label-sm text-outline">ID: #MS-DH-8902</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">মো. তারিকুল ইসলাম</span>
+<span class="font-label-sm text-label-sm text-outline">০১৭৮৮-৯২****</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant">পলাশী ব্যারাক, লালবাগ, ঢাকা</span>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="font-label-md text-label-md text-on-surface font-semibold">২৮ জন</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">বার্ষিক প্রিমিয়াম</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-primary-container text-on-primary hover:bg-primary text-label-sm font-label-sm font-semibold transition-colors" type="button">
+                        অনুমোদন
+                      </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-container text-label-sm font-label-sm font-semibold transition-colors" type="button">
+                        যাচাই
+                      </button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">পদ্মা ভিউ ছাত্রাবাস</span>
+<span class="font-label-sm text-label-sm text-outline">ID: #MS-RJ-1044</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">আশরাফুল হাবিব</span>
+<span class="font-label-sm text-label-sm text-outline">০১৯১২-৪৫****</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant">তালাইমারী মোড়, রাজশাহী</span>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="font-label-md text-label-md text-on-surface font-semibold">৩৬ জন</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">মাসিক প্রো</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-primary-container text-on-primary hover:bg-primary text-label-sm font-label-sm font-semibold transition-colors" type="button">
+                        অনুমোদন
+                      </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-container text-label-sm font-label-sm font-semibold transition-colors" type="button">
+                        যাচাই
+                      </button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">কর্ণফুলী স্কলারস হোম</span>
+<span class="font-label-sm text-label-sm text-outline">ID: #MS-CT-3419</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">ফরহাদুল রেজভী</span>
+<span class="font-label-sm text-label-sm text-outline">০১৮৪৫-৭৭****</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant">চকবাজার মেডিকেল রোড, চট্টগ্রাম</span>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="font-label-md text-label-md text-on-surface font-semibold">১৮ জন</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">স্ট্যান্ডার্ড</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-primary-container text-on-primary hover:bg-primary text-label-sm font-label-sm font-semibold transition-colors" type="button">
+                        অনুমোদন
+                      </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-container text-label-sm font-label-sm font-semibold transition-colors" type="button">
+                        যাচাই
+                      </button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">সুরমা ভ্যালি গ্রিন মেস</span>
+<span class="font-label-sm text-label-sm text-outline">ID: #MS-SY-0521</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">সৈয়দ নাইমুর রহমান</span>
+<span class="font-label-sm text-label-sm text-outline">০১৬৭৭-৩‌৩****</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant">টিলাগড় শিবগঞ্জ রোড, সিলেট</span>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="font-label-md text-label-md text-on-surface font-semibold">২২ জন</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">বার্ষিক প্রিমিয়াম</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-primary-container text-on-primary hover:bg-primary text-label-sm font-label-sm font-semibold transition-colors" type="button">
+                        অনুমোদন
+                      </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-container text-label-sm font-label-sm font-semibold transition-colors" type="button">
+                        যাচাই
+                      </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right 1-Column: Live Infrastructure Health, Global Broadcast & High Transparency Leaderboard -->
+<div class="flex flex-col gap-space-lg">
+<!-- Live Infrastructure Health Widget -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">লাইভ প্ল্যাটফর্ম হেলথ</h3>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-bold">
+              সব গ্রিন
+            </span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Metric 1: API Response -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">speed</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">API রেসপন্স টাইম</span>
+<span class="font-label-sm text-label-sm text-outline">ঢাকা ক্লাস্টার এজ রাউটার</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-title-sm text-title-sm text-primary font-bold">৪২ ms</span>
+<span class="block font-label-sm text-label-sm text-primary">অনুকূল</span>
+</div>
+</div>
+<!-- Metric 2: PostgreSQL Cluster -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">database</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">PostgreSQL ক্লাউড ডিবি</span>
+<span class="font-label-sm text-label-sm text-outline">৯৯.৯৮% আপটাইম</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">৪,৮৪০ IOPS</span>
+<span class="block font-label-sm text-label-sm text-secondary font-medium">সিঙ্কড</span>
+</div>
+</div>
+<!-- Metric 3: SMS & Payment Webhooks -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[20px]">sync_alt</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">পেমেন্ট গেটওয়ে ওয়েবহুক</span>
+<span class="font-label-sm text-label-sm text-outline">bKash, Nagad, Rocket</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-title-sm text-title-sm text-tertiary font-bold">১০০% অ্যাক্টিভ</span>
+<span class="block font-label-sm text-label-sm text-outline">০ ফেইল্ড</span>
+</div>
+</div>
+<!-- Metric 4: Auto Audit & Backup -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">lock_clock</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">নাইটলি অডিট ব্যাকআপ</span>
+<span class="font-label-sm text-label-sm text-outline">পরবর্তী সিঙ্ক রাত ০৩:০০</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">রেডি</span>
+</div>
+</div>
+</div>
+<!-- Platform-Wide Broadcast Widget -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">প্ল্যাটফর্ম ব্রডকাস্ট নোটিশ</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">ম্যানেজারদের অ্যাপে যাবে</span>
+</div>
+<form class="flex flex-col gap-space-sm" id="broadcastForm">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline font-semibold" for="noticeType">নোটিশের ধরন</label>
+<select class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm border-0 focus:outline-none focus:ring-2 focus:ring-primary/20" id="noticeType">
+<option>সিস্টেম মেইনটেন্যান্স সতর্কতা (Database Update)</option>
+<option>নতুন ফিচার আপডেট (New Meal Calculation Rules)</option>
+<option>জরুরি প্ল্যাটফর্ম পলিসি নোটিশ</option>
+<option>পেমেন্ট সার্ভার শিডিউল মেইনটেন্যান্স</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline font-semibold" for="broadcastMsg">বার্তা লিখুন (বাংলা/English)</label>
+<textarea class="p-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none" id="broadcastMsg" placeholder="উদা: আগামীকাল রাত ১২টায় প্ল্যাটফর্ম ডাটাবেজ অপ্টিমাইজেশন চলবে। সাময়িক ৩০ মিনিট মিল এন্ট্রি বন্ধ থাকতে পারে।" rows="3"></textarea>
+</div>
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary/20 bg-surface-container-low" type="checkbox"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant">এসএমএস পুশ নোটিফিকেশন</span>
+</label>
+<button class="px-space-md py-2 rounded-lg bg-error text-on-error hover:bg-on-error-container text-label-md font-label-md font-semibold transition-colors flex items-center gap-1 shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>ব্রডকাস্ট পাঠান</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Top Performing Messes (High Transparency & Active Logging) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">শীর্ষ পারফর্মিং মেস</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">স্বচ্ছ হিসাবরক্ষণ ও শূন্য-বিতর্ক রেটিং</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">military_tech</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- Mess 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed font-bold font-label-md text-label-md flex items-center justify-center">
+                  ১
+                </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">সততা স্কলারস ডোম</span>
+<span class="font-label-sm text-label-sm text-outline">মিরপুর-২, ঢাকা (সদস্য: ৩৪ জন)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-primary font-bold">৯৯.৮% স্কোর</span>
+<span class="block font-label-sm text-label-sm text-outline">দৈনিক আপডেট</span>
+</div>
+</div>
+<!-- Mess 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold font-label-md text-label-md flex items-center justify-center">
+                  ২
+                </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">প্রগতি হোস্টেল</span>
+<span class="font-label-sm text-label-sm text-outline">সেক্টর ৪, উত্তরা, ঢাকা (সদস্য: ৪২ জন)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-secondary font-bold">৯৯.২% স্কোর</span>
+<span class="block font-label-sm text-label-sm text-outline">দৈনিক আপডেট</span>
+</div>
+</div>
+<!-- Mess 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold font-label-md text-label-md flex items-center justify-center">
+                  ৩
+                </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold">বনানী গ্রিন ডোম</span>
+<span class="font-label-sm text-label-sm text-outline">রোড ১১, বনানী, ঢাকা (সদস্য: ১৮ জন)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-tertiary font-bold">৯৮.৯% স্কোর</span>
+<span class="block font-label-sm text-label-sm text-outline">দৈনিক আপডেট</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Footer System Meta -->
+<div class="py-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm text-outline font-label-sm text-label-sm">
+<div class="flex items-center gap-space-sm">
+<span>স্মার্ট মেস কেন্দ্রীয় ডাটা সেন্টার • ঢাকা-১ (বাংলাদেশ)</span>
+<span>•</span>
+<span>সার্ভার আইপি: ১০৩.১৯২.৪৫.১২</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface-variant font-medium">সমস্ত ক্লাউড নোড স্বাভাবিকভাবে সিঙ্ক হচ্ছে</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Filter Dropdowns Interactivity
+  const dateBtn = document.getElementById('dateFilterBtn');
+  const dateMenu = document.getElementById('dateMenu');
+  const selectedDateLabel = document.getElementById('selectedDateLabel');
+  
+  const divBtn = document.getElementById('divFilterBtn');
+  const divMenu = document.getElementById('divMenu');
+  const selectedDivLabel = document.getElementById('selectedDivLabel');
+
+  dateBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dateMenu.classList.toggle('hidden');
+    divMenu.classList.add('hidden');
+  });
+
+  divBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    divMenu.classList.toggle('hidden');
+    dateMenu.classList.add('hidden');
+  });
+
+  document.addEventListener('click', () => {
+    dateMenu.classList.add('hidden');
+    divMenu.classList.add('hidden');
+  });
+
+  document.querySelectorAll('.date-opt').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      selectedDateLabel.textContent = e.currentTarget.getAttribute('data-label');
+      dateMenu.classList.add('hidden');
+    });
+  });
+
+  document.querySelectorAll('.div-opt').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      selectedDivLabel.textContent = e.currentTarget.getAttribute('data-label');
+      divMenu.classList.add('hidden');
+    });
+  });
+
+  // Broadcast notice submission feedback
+  const broadcastForm = document.getElementById('broadcastForm');
+  broadcastForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('broadcastMsg').value;
+    if (!msg.trim()) {
+      alert('দয়া করে ব্রডকাস্ট নোটিশের বিস্তারিত বার্তা লিখুন।');
+      return;
+    }
+    alert('জরুরি ব্রডকাস্টটি সফলভাবে সমগ্র বাংলাদেশের মেস ম্যানেজারদের প্ল্যাটফর্ম ও ডিভাইসে পুশ করা হয়েছে!');
+    document.getElementById('broadcastMsg').value = '';
+  });
+
+  // Export Report Feedback
+  document.getElementById('exportReportBtn').addEventListener('click', () => {
+    const originalText = document.getElementById('exportReportBtn').innerHTML;
+    document.getElementById('exportReportBtn').innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>ডাউনলোড তৈরি হচ্ছে...</span>`;
+    setTimeout(() => {
+      document.getElementById('exportReportBtn').innerHTML = `<span class="material-symbols-outlined text-[18px]">check_circle</span><span>রিপোর্ট রেডি!</span>`;
+      setTimeout(() => {
+        document.getElementById('exportReportBtn').innerHTML = originalText;
+      }, 2500);
+    }, 1200);
+  });
+</script></main></div></body></html>
