@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
   ],
   outputFileTracingRoot: path.join(__dirname, '../../'),
   outputFileTracingIncludes: {
-    '/api/v1/**': [
+    '/api/**/*': [
       '../../node_modules/.prisma/**/*',
       '../../node_modules/@prisma/client/**/*',
       '../../apps/api/dist/**/*',
