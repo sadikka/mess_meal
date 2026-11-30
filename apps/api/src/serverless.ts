@@ -4,6 +4,7 @@ import { ExpressAdapter } from '@nestjs/platform-express';
 import express, { type Express } from 'express';
 import { AppModule } from './app.module';
 import { configureNestApp } from './app.setup';
+export { resolveDatabaseUrl } from './prisma/prisma.service';
 
 const globalForApi = globalThis as typeof globalThis & {
   __smartMessApiPromise?: Promise<Express>;

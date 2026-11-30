@@ -1,21 +1,13 @@
 import { EventEmitter } from 'events';
 import { Readable } from 'stream';
-import { getApiHandler } from '@smart-mess/api';
+import { getApiHandler, resolveDatabaseUrl } from '@smart-mess/api';
 import { type NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-function hasDatabaseConfig(): boolean {
-  return Boolean(
-    process.env.DATABASE_URL ||
-      process.env.POSTGRES_PRISMA_URL ||
-      process.env.POSTGRES_URL,
-  );
-}
-
 async function runExpressRequest(request: NextRequest): Promise<NextResponse> {
-  if (!hasDatabaseConfig()) {
+  if (!resolveDatabaseUrl()) {
     return NextResponse.json(
       {
         message:
