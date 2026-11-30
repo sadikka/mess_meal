@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -8,7 +8,8 @@ import { toast } from 'sonner';
 import { formatBDT } from '@smart-mess/shared';
 import { useAuth } from '@/providers/AppProviders';
 import { useMessSocket } from '@/hooks/useMessSocket';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, uploadBlobFile } from '@/lib/api';
+import { ProfileAvatar } from '@/components/ProfileAvatar';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -58,7 +59,11 @@ export function AppShell({ children, variant = 'mess', mealRate }: AppShellProps
   const [fullName, setFullName] = useState('');
   const [fullNameBn, setFullNameBn] = useState('');
   const [phone, setPhone] = useState('');
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [pendingAvatarFile, setPendingAvatarFile] = useState<File | null>(null);
+  const [avatarPreviewUrl, setAvatarPreviewUrl] = useState<string | null>(null);
   const [savingProfile, setSavingProfile] = useState(false);
+  const avatarInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -71,8 +76,19 @@ export function AppShell({ children, variant = 'mess', mealRate }: AppShellProps
       setFullName(user.fullName || '');
       setFullNameBn(user.fullNameBn || '');
       setPhone(user.phone || '');
+      setAvatarUrl(user.avatarUrl || null);
+      setPendingAvatarFile(null);
+      setAvatarPreviewUrl(null);
     }
   }, [user]);
+
+  useEffect(() => {
+    return () => {
+      if (avatarPreviewUrl) {
+        URL.revokeObjectURL(avatarPreviewUrl);
+      }
+    };
+  }, [avatarPreviewUrl]);
 
   useMessSocket(variant === 'mess' ? activeMessId : null);
 
@@ -117,15 +133,65 @@ export function AppShell({ children, variant = 'mess', mealRate }: AppShellProps
     }
   };
 
+  const closeProfileModal = () => {
+    setProfileOpen(false);
+    setPendingAvatarFile(null);
+    setAvatarPreviewUrl(null);
+    if (user) {
+      setFullName(user.fullName || '');
+      setFullNameBn(user.fullNameBn || '');
+      setPhone(user.phone || '');
+      setAvatarUrl(user.avatarUrl || null);
+    }
+  };
+
+  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowed.includes(file.type)) {
+      toast.error(t('শুধুমাত্র JPG, PNG বা WebP ছবি আপলোড করুন', 'Please upload a JPG, PNG, or WebP image'));
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error(t('ছবির সাইজ ৫ এমবি এর কম হতে হবে', 'Image must be smaller than 5 MB'));
+      return;
+    }
+
+    setPendingAvatarFile(file);
+    setAvatarPreviewUrl(URL.createObjectURL(file));
+  };
+
+  const handleRemoveAvatar = () => {
+    setPendingAvatarFile(null);
+    setAvatarPreviewUrl(null);
+    setAvatarUrl(null);
+  };
+
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     setSavingProfile(true);
     try {
+      let nextAvatarUrl = avatarUrl;
+      if (pendingAvatarFile) {
+        const uploaded = await uploadBlobFile(pendingAvatarFile, 'avatars');
+        nextAvatarUrl = uploaded.url;
+      }
+
       await apiFetch('/auth/profile', {
         method: 'PATCH',
-        body: JSON.stringify({ fullName, fullNameBn, phone }),
+        body: JSON.stringify({
+          fullName,
+          fullNameBn,
+          phone,
+          avatarUrl: nextAvatarUrl,
+        }),
       });
       await refreshUser();
+      setPendingAvatarFile(null);
+      setAvatarPreviewUrl(null);
       setProfileOpen(false);
       toast.success(t('প্রোফাইল সফলভাবে আপডেট হয়েছে', 'Profile updated successfully'));
     } catch (err: any) {
@@ -463,9 +529,11 @@ export function AppShell({ children, variant = 'mess', mealRate }: AppShellProps
               className="flex items-center gap-2 px-2 py-1 rounded-lg border border-outline-variant/40 bg-surface-container-low hover:bg-surface-container transition-colors text-left"
               title={t('প্রোফাইল এডিট করুন', 'Manage Profile')}
             >
-              <div className="w-7 h-7 rounded-md bg-primary text-on-primary flex items-center justify-center font-bold text-xs shrink-0">
-                {(user?.fullName || 'U').charAt(0).toUpperCase()}
-              </div>
+              <ProfileAvatar
+                src={user?.avatarUrl}
+                name={user?.fullName}
+                className="w-7 h-7 rounded-md bg-primary text-on-primary text-xs"
+              />
               <div className="hidden xl:flex flex-col min-w-0">
                 <span className="text-xs font-semibold text-on-surface truncate max-w-[130px]">
                   {lang === 'bn' ? user?.fullNameBn || user?.fullName || 'User' : user?.fullName || 'User'}
@@ -494,9 +562,11 @@ export function AppShell({ children, variant = 'mess', mealRate }: AppShellProps
           <div className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 w-full max-w-md space-y-5 shadow-lg">
             <div className="flex items-center justify-between border-b border-outline-variant/30 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold">
-                  {(user?.fullName || 'U').charAt(0).toUpperCase()}
-                </div>
+                <ProfileAvatar
+                  src={avatarPreviewUrl || avatarUrl}
+                  name={fullName || user?.fullName}
+                  className="w-10 h-10 rounded-lg bg-primary text-on-primary text-sm"
+                />
                 <div>
                   <h3 className="text-base font-bold text-on-surface">
                     {t('প্রোফাইল ব্যবস্থাপনা', 'Profile Management')}
@@ -506,7 +576,7 @@ export function AppShell({ children, variant = 'mess', mealRate }: AppShellProps
               </div>
               <button
                 type="button"
-                onClick={() => setProfileOpen(false)}
+                onClick={closeProfileModal}
                 className="p-1 rounded-lg hover:bg-surface-container text-on-surface-variant"
               >
                 <span className="material-symbols-outlined">close</span>
@@ -514,6 +584,55 @@ export function AppShell({ children, variant = 'mess', mealRate }: AppShellProps
             </div>
 
             <form onSubmit={handleSaveProfile} className="space-y-3.5">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant/40">
+                <div className="flex items-center gap-3 min-w-0">
+                  <ProfileAvatar
+                    src={avatarPreviewUrl || avatarUrl}
+                    name={fullName || user?.fullName}
+                    className="w-14 h-14 rounded-xl bg-primary text-on-primary text-lg border border-outline-variant/40"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-on-surface">
+                      {t('প্রোফাইল ছবি', 'Profile Picture')}
+                    </p>
+                    <p className="text-[11px] text-on-surface-variant truncate">
+                      {pendingAvatarFile
+                        ? pendingAvatarFile.name
+                        : t('JPG, PNG বা WebP (সর্বোচ্চ ৫ এমবি)', 'JPG, PNG, or WebP (max 5 MB)')}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <input
+                    ref={avatarInputRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={handleAvatarChange}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => avatarInputRef.current?.click()}
+                    disabled={savingProfile}
+                    className="px-2.5 py-1.5 rounded-lg border border-primary/30 bg-primary-fixed/40 hover:bg-primary-fixed text-xs font-semibold text-primary"
+                  >
+                    {t('ছবি বাছাই', 'Upload')}
+                  </button>
+                  {(avatarPreviewUrl || avatarUrl) && (
+                    <button
+                      type="button"
+                      onClick={handleRemoveAvatar}
+                      disabled={savingProfile}
+                      className="px-2 py-1.5 rounded-lg border border-error/25 text-xs font-semibold text-error hover:bg-error-container"
+                      title={t('ছবি সরান', 'Remove picture')}
+                    >
+                      <span className="material-symbols-outlined text-sm leading-none align-middle">
+                        delete
+                      </span>
+                    </button>
+                  )}
+                </div>
+              </div>
               <div>
                 <label className="block text-xs font-semibold text-on-surface-variant mb-1">
                   {t('পূর্ণ নাম (English)', 'Full Name (English)')}
@@ -565,7 +684,7 @@ export function AppShell({ children, variant = 'mess', mealRate }: AppShellProps
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setProfileOpen(false)}
+                  onClick={closeProfileModal}
                   className="px-4 py-2 rounded-lg border border-outline-variant/50 bg-surface-container-low text-xs font-semibold"
                 >
                   {t('বাতিল', 'Cancel')}

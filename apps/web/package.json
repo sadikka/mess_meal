@@ -12,6 +12,7 @@
     "@smart-mess/shared": "*",
     "@smart-mess/types": "*",
     "@tanstack/react-query": "^5.66.0",
+    "@vercel/blob": "^2.9.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "html2canvas": "^1.4.1",

@@ -1,5 +1,5 @@
-import { IsEmail, IsOptional, IsString, MinLength } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import { IsEmail, IsOptional, IsString, MinLength, ValidateIf } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class RegisterDto {
   @ApiProperty({ example: 'Md. Elias Ahmed' })
@@ -63,4 +63,30 @@ export class ResetPasswordDto {
   @IsString()
   @MinLength(6)
   newPassword!: string;
+}
+
+export class UpdateProfileDto {
+  @ApiPropertyOptional({ example: 'Md. Tanvir Ahmed' })
+  @IsOptional()
+  @IsString()
+  @MinLength(2)
+  fullName?: string;
+
+  @ApiPropertyOptional({ example: 'মোঃ তানভীর আহমেদ', nullable: true })
+  @IsOptional()
+  @ValidateIf((_, value) => value !== null)
+  @IsString()
+  fullNameBn?: string | null;
+
+  @ApiPropertyOptional({ example: '+8801711000002' })
+  @IsOptional()
+  @IsString()
+  @MinLength(10)
+  phone?: string;
+
+  @ApiPropertyOptional({ example: '/api/blob?pathname=avatars%2Fuser%2Fphoto.png', nullable: true })
+  @IsOptional()
+  @ValidateIf((_, value) => value !== null)
+  @IsString()
+  avatarUrl?: string | null;
 }

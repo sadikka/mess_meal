@@ -19,6 +19,7 @@ import {
   RefreshTokenDto,
   RegisterDto,
   ResetPasswordDto,
+  UpdateProfileDto,
 } from './dto/auth.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
@@ -118,7 +119,7 @@ export class AuthController {
   @ApiBearerAuth()
   updateProfile(
     @CurrentUser('id') userId: string,
-    @Body() body: { fullName?: string; fullNameBn?: string; phone?: string },
+    @Body() body: UpdateProfileDto,
   ) {
     return this.authService.updateProfile(userId, body);
   }

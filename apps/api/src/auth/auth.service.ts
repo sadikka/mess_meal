@@ -14,6 +14,7 @@ import {
   LoginDto,
   RegisterDto,
   ResetPasswordDto,
+  UpdateProfileDto,
 } from './dto/auth.dto';
 
 @Injectable()
@@ -285,10 +286,27 @@ export class AuthService {
     };
   }
 
-  async updateProfile(
-    userId: string,
-    dto: { fullName?: string; fullNameBn?: string; phone?: string },
-  ) {
+  private normalizeAvatarUrl(avatarUrl: string | null | undefined): string | null | undefined {
+    if (avatarUrl === undefined) return undefined;
+    if (avatarUrl === null) return null;
+    const trimmed = avatarUrl.trim();
+    if (!trimmed) return null;
+    if (trimmed.length > 1024) {
+      throw new BadRequestException('Avatar URL is too long');
+    }
+    if (trimmed.startsWith('/api/blob?pathname=')) {
+      return trimmed;
+    }
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return trimmed;
+      }
+    } catch {}
+    throw new BadRequestException('Invalid avatar URL');
+  }
+
+  async updateProfile(userId: string, dto: UpdateProfileDto) {
     if (dto.phone) {
       const cleanPhone = dto.phone.trim();
       const existing = await this.prisma.user.findFirst({
@@ -299,12 +317,15 @@ export class AuthService {
       }
     }
 
+    const normalizedAvatarUrl = this.normalizeAvatarUrl(dto.avatarUrl);
+
     await this.prisma.user.update({
       where: { id: userId },
       data: {
         ...(dto.fullName ? { fullName: dto.fullName.trim() } : {}),
-        ...(dto.fullNameBn !== undefined ? { fullNameBn: dto.fullNameBn.trim() || null } : {}),
+        ...(dto.fullNameBn !== undefined ? { fullNameBn: dto.fullNameBn?.trim() || null } : {}),
         ...(dto.phone ? { phone: dto.phone.trim() } : {}),
+        ...(normalizedAvatarUrl !== undefined ? { avatarUrl: normalizedAvatarUrl } : {}),
       },
     });
     return this.getMe(userId);
